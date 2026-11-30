@@ -13,12 +13,14 @@ public class EnemyHealth : MonoBehaviour
     public int currentHP;
 
     public Timer timer;
+    public GameObject enemyAudioPlayer;
 
     public float healthScale = 1f;
 
     [Header("Rewards")]
     public int xpReward = 5;
     public float xpScale = 1f;
+    public float xpDropRate = 0.2f;
     public int moneyReward = 1;
     public int killReward = 1;
     public GameObject expPrefab;
@@ -73,19 +75,19 @@ public class EnemyHealth : MonoBehaviour
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
         originalColor = spriteRenderer.color;
-        
+
 
         // TODO: Check that spriteRenderer is not null.
         // If it exists, store its current colour in originalColor.
 
-
+        enemyAudioPlayer = GameObject.FindGameObjectWithTag("EnemyAudio");
 
         // TODO: Check if audioSource is null.
         // If it is, get the AudioSource component from this GameObject.
 
         if (audioSource == null)
         {
-            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource = enemyAudioPlayer.GetComponent<AudioSource>();
         }
         
         // TODO: Check if playerExperience is null.
@@ -226,7 +228,7 @@ public class EnemyHealth : MonoBehaviour
         {
             return;
         }
-        audioSource.PlayOneShot(hitSound);
+        audioSource.PlayOneShot(hitSound, 2f);
         
     }
 
@@ -294,7 +296,7 @@ public class EnemyHealth : MonoBehaviour
 
         // TODO: Call the function that plays the death sound.
 
-        PlayDeathSound();
+       
 
         isDead = true;
 
@@ -313,10 +315,16 @@ public class EnemyHealth : MonoBehaviour
     {
         // Example: Check that the PlayerExperience reference exists
         // before calling one of its functions.
-                
-        Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z);
-        GameObject expObject = Instantiate(expPrefab, spawnPosition, Quaternion.identity);
-        expObject.GetComponent<ExperienceDrop>().expValue = xpReward;
+        float xproll = Random.Range(0f, 1f);
+        {
+            if (xproll <= xpDropRate)
+            {
+                Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z);
+                GameObject expObject = Instantiate(expPrefab, spawnPosition, Quaternion.identity);
+                expObject.GetComponent<ExperienceDrop>().expValue = xpReward;
+            }
+        }
+        
         
 
         // TODO: Check that playerMoney is not null.
@@ -384,25 +392,7 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-    private void PlayDeathSound()
-    {
-        // TODO: Check that both audioSource and deathSound are not null.
-        // If they exist, play deathSound using the AudioSource.
-        if (audioSource == null)
-        {
-            return;
-        }
-        if (deathSound  == null)
-        {
-            Debug.Log("Death sound null");
-            return;
-        }
-        else 
-        {
-            audioSource.PlayOneShot(deathSound); 
-        }
-
-    }
+   
 
     public void HealthScale()
     {

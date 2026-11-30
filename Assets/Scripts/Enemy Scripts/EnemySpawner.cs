@@ -22,7 +22,12 @@ public class EnemySpawner : MonoBehaviour
     public float spawnDistanceX = 0f;
     public float spawnDistanceY = 0f;
     public float spawnRateMult = 1f;
-    
+    public int spawnAmount = 3;
+    public int enemy0Chance = 100;
+    public int enemy1Chance = 0;
+    public int enemy2Chance = 0;
+    public int enemy3Chance = 0;
+
 
     [Header("Animation")]
     public Animator animator;
@@ -260,20 +265,30 @@ public class EnemySpawner : MonoBehaviour
     private void SpawnEnemy()
     {
 
-        if (enemyNumber == 0)
+        int enemySpawned = Random.Range(0, 100);
+
+        if (enemySpawned <= enemy0Chance)
             enemyPrefab = enemyPrefab0;
-        else if (enemyNumber == 1)
-            enemyPrefab = enemyPrefab1;
-        else if (enemyNumber == 2)
-            enemyPrefab = enemyPrefab2;
-        else if (enemyNumber == 3)
-            enemyPrefab = enemyPrefab3;
         else
         {
-            Debug.LogWarning("enemyNumber out of range");
-            return;
-        }
+            enemySpawned -= enemy0Chance;
+            if (enemySpawned <= enemy1Chance)
+                enemyPrefab = enemyPrefab1;
+            else
+            {
+                enemySpawned -= enemy1Chance;
+                if (enemySpawned <= enemy3Chance)
+                    enemyPrefab = enemyPrefab3;
+                else
+                {
+                    enemySpawned -= enemy2Chance;
+                    if (enemySpawned <= enemy3Chance)
+                        enemyPrefab = enemyPrefab3;
+                }
+            }
 
+        }
+            
 
         // TODO: Check whether enemyPrefab is null.
         // If it is:
@@ -291,60 +306,69 @@ public class EnemySpawner : MonoBehaviour
         switch (roll)
         {
             case 1:
-                spawnRangeUp = 6;
-                spawnRangeSide = 3;
-                spawnDistanceX = 15;
+                spawnRangeUp = 8;
+                spawnRangeSide = 1;
+                spawnDistanceX = 17;
                 spawnDistanceY = 0;
                 break;
             case 2:
-                spawnRangeUp = 3;
-                spawnRangeSide = 9;
+                spawnRangeUp = 1;
+                spawnRangeSide = 12;
                 spawnDistanceX = 0;
                 spawnDistanceY = 9;
                 break;
             case 3:
-                spawnRangeUp = 6;
-                spawnRangeSide = 3;
-                spawnDistanceX = -15;
+                spawnRangeUp = 8;
+                spawnRangeSide = 1;
+                spawnDistanceX = -17;
                 spawnDistanceY = 0;
                 break;
             case 4:
-                spawnRangeUp = 3;
-                spawnRangeSide = 9;
+                spawnRangeUp = 1;
+                spawnRangeSide = 12;
                 spawnDistanceX = 0;
                 spawnDistanceY = -9;
                 break;
         }
+        for (int i = 0; i < spawnAmount; i++)
+        {
+            // Generate a random position inside the spawn radius.
+            Vector2 randomOffsetY = Random.insideUnitCircle * spawnRangeUp;
+            Vector2 randomOffsetX = Random.insideUnitCircle * spawnRangeSide;
 
-        // Generate a random position inside the spawn radius.
-        Vector2 randomOffsetY = Random.insideUnitCircle * spawnRangeUp;
-        Vector2 randomOffsetX = Random.insideUnitCircle * spawnRangeSide;
+            // TODO: Calculate the final spawn position using
+            // this GameObject's position and randomOffset.
+            Vector3 spawnPosition = new Vector3(this.transform.position.x + randomOffsetX.x, this.transform.position.y + randomOffsetY.y, this.transform.position.z);
 
-        // TODO: Calculate the final spawn position using
-        // this GameObject's position and randomOffset.
-        Vector3 spawnPosition = new Vector3(this.transform.position.x + randomOffsetX.x, this.transform.position.y + randomOffsetY.y, this.transform.position.z);
+            int posFlip = Random.Range(0, 2);
+            if (posFlip == 1)
+            {
+                spawnPosition.x += spawnDistanceX;
+                spawnPosition.y += spawnDistanceY;
+            }
+            else
+            {
+                spawnPosition.x -= spawnDistanceX;
+                spawnPosition.y -= spawnDistanceY;
+            }
 
+                // TODO: Instantiate enemyPrefab at spawnPosition.
+                // Store the newly created GameObject in enemyObject.
 
-        spawnPosition.x += spawnDistanceX;
-        spawnPosition.y += spawnDistanceY;
-        // TODO: Instantiate enemyPrefab at spawnPosition.
-        // Store the newly created GameObject in enemyObject.
-        GameObject enemyObject = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
-
-
-        
-        // TODO: Add enemyObject to the spawnedEnemies collection.
-        spawnedEnemies.Add(enemyObject);
-
-
-        // TODO: Call PlaySpawnFeedback and give it spawnPosition.
-        PlaySpawnFeedback(spawnPosition);
+                GameObject enemyObject = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
 
 
-        // TODO: If debug logs are enabled, print where the enemy spawned.
-        if (showDebugLogs == true)
-            Debug.Log("Enemy spawned at " + spawnPosition);
+            // TODO: Add enemyObject to the spawnedEnemies collection.
+            spawnedEnemies.Add(enemyObject);
 
+
+
+
+
+            // TODO: If debug logs are enabled, print where the enemy spawned.
+            if (showDebugLogs == true)
+                Debug.Log("Enemy spawned at " + spawnPosition);
+        }
     }
 
     public void SpecialSpawnEnemy()
@@ -367,27 +391,27 @@ public class EnemySpawner : MonoBehaviour
         {
             case 1:
                 spawnRangeUp = 6;
-                spawnRangeSide = 3;
+                spawnRangeSide = 0;
                 spawnDistanceX = 15;
                 spawnDistanceY = 0;
                 break;
             case 2:
-                spawnRangeUp = 3;
+                spawnRangeUp = 0;
                 spawnRangeSide = 9;
                 spawnDistanceX = 0;
-                spawnDistanceY = 9;
+                spawnDistanceY = 8;
                 break;
             case 3:
                 spawnRangeUp = 6;
-                spawnRangeSide = 3;
+                spawnRangeSide = 0;
                 spawnDistanceX = -15;
                 spawnDistanceY = 0;
                 break;
             case 4:
-                spawnRangeUp = 3;
+                spawnRangeUp = 0;
                 spawnRangeSide = 9;
                 spawnDistanceX = 0;
-                spawnDistanceY = -9;
+                spawnDistanceY = -8;
                 break;
         }
 

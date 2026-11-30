@@ -7,8 +7,10 @@ public class Timer : MonoBehaviour
 {
     public TextMeshProUGUI timeText;
     private float timePassed = 0f;
-    private float difficultyCooldown = 30f;
+    private float difficultyCooldown = 60f;
     private float cooldownTimer = 0f;
+    private float eliteTimer = 0f;
+    private float eliteCooldown = 60f;
 
     [Header("Enemy")]
     public EnemySpawner enemySpawner;
@@ -42,10 +44,24 @@ public class Timer : MonoBehaviour
         int seconds = Mathf.FloorToInt(timePassed % 60);
         timeText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
 
-        if (timePassed > 120 && timePassed < 240)
+        if (timePassed > 30 && timePassed < 240)
         {
-            enemySpawner.enemyNumber = 1;
+            SpawnWave1();
+            enemySpawner.spawnRateMult = 2f;
         }
+        else if (timePassed > 240 && timePassed < 360)
+        {
+            enemySpawner.spawnAmount = 5;
+            enemySpawner.spawnRateMult = 1.5f;
+            SpawnWave2();
+        }
+        else if (timePassed > 360 && timePassed < 361)
+        {
+            SpawnWave0();
+            enemySpawner.spawnAmount = 7;
+            enemySpawner.spawnRateMult = 2f;
+        }
+
     }
 
     public void UpdateTime()
@@ -57,14 +73,21 @@ public class Timer : MonoBehaviour
     public void DifficultyScale()
     {
         cooldownTimer -= Time.deltaTime;
+        eliteCooldown -= Time.deltaTime;
+
         if (cooldownTimer <= 0)
         {
             cooldownTimer = difficultyCooldown;
-            scaleMult += 0.1f;
+            scaleMult += 0.3f;
             enemySpawner.spawnRateMult += 0.1f;
-            enemySpawner.SpecialSpawnEnemy();
+            
         }
         
+        if (eliteCooldown <= 0)
+        {
+            eliteCooldown = 60f;
+            enemySpawner.SpecialSpawnEnemy();
+        }
 
     }
 
@@ -90,5 +113,27 @@ public class Timer : MonoBehaviour
             if (showDebugLogs == true)
             Debug.Log("time skipped by " + debugSeconds + " seconds");
         }
+    }
+    private void SpawnWave0()
+    {
+        enemySpawner.enemy0Chance = 100;
+        enemySpawner.enemy1Chance = 0;
+        enemySpawner.enemy2Chance = 0;
+        enemySpawner.enemy3Chance = 0;
+    }
+
+    private void SpawnWave1()
+    {
+        enemySpawner.enemy0Chance = 60;
+        enemySpawner.enemy1Chance = 40;
+        enemySpawner.enemy2Chance = 0;
+        enemySpawner.enemy3Chance = 0;
+    }
+    private void SpawnWave2()
+    {
+        enemySpawner.enemy0Chance = 0;
+        enemySpawner.enemy1Chance = 0;
+        enemySpawner.enemy2Chance = 100;
+        enemySpawner.enemy3Chance = 0;
     }
 }

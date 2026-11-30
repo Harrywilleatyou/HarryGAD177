@@ -239,7 +239,15 @@ PrefabInstance:
       objectReference: {fileID: 181675687}
     - target: {fileID: 825683888199128806, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
       propertyPath: m_Size.x
-      value: 0.9
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 825683888199128806, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
+      propertyPath: m_Size.y
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 825683888199128806, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 825683888199128806, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
       propertyPath: m_SpriteTilingProperty.newSize.x
@@ -323,7 +331,7 @@ PrefabInstance:
       objectReference: {fileID: -7317384076726042226, guid: 73298f2df7111124090b266daac8df0d, type: 3}
     - target: {fileID: 5665016833282624604, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
       propertyPath: m_Mass
-      value: 10
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 5665016833282624604, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
       propertyPath: m_Interpolate
@@ -208346,6 +208354,7 @@ MonoBehaviour:
   slashPrefab: {fileID: 8829180644645994008, guid: 40c64bd1e92cec04c9d976e363e82264, type: 3}
   playerSpriteRenderer: {fileID: 0}
   playerweapons: {fileID: 0}
+  playerHealth: {fileID: 1389536108}
   animator: {fileID: 0}
   useAttackAnimation: 1
   attackTriggerName: Attack
@@ -208361,7 +208370,7 @@ MonoBehaviour:
   killCount: 0
   killGoal: 10
   damageGrowth: 1
-  multishot: 0
+  multishot: 1
   slashOffsetX: 0.5
   slashOffsetY: 0
   flipSlashWhenFacingLeft: 1
@@ -208395,6 +208404,17 @@ MonoBehaviour:
   flipSlashWhenFacingLeft: 1
   showDebugLogs: 0
   attackTimer: 0
+--- !u!114 &1389536108 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8920733270119472732, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
+  m_PrefabInstance: {fileID: 340654398}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575174479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 617d7be63bd70fb47ae1778c19fb0f44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
 --- !u!114 &1389536112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208420,7 +208440,7 @@ MonoBehaviour:
   cooldown: 2.3
   maxSpeed: 0.5
   minSpeed: 3
-  pierce: 3
+  pierce: 1
   velocity: 6
   multishot: 1
   slashOffsetX: 0
@@ -209993,11 +210013,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6376410392224637703, guid: 87ae6caf24d6989448d2900d920c7a95, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.17506288
+      value: 14.03
       objectReference: {fileID: 0}
     - target: {fileID: 6376410392224637703, guid: 87ae6caf24d6989448d2900d920c7a95, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.8115368
+      value: 7.18
       objectReference: {fileID: 0}
     - target: {fileID: 6376410392224637703, guid: 87ae6caf24d6989448d2900d920c7a95, type: 3}
       propertyPath: m_LocalPosition.z
@@ -210048,6 +210068,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MusicPlayer
       objectReference: {fileID: 0}
+    - target: {fileID: 157119184333915092, guid: 396ac43de0200d348bb8cdf7588ffc52, type: 3}
+      propertyPath: m_TagString
+      value: EnemyAudio
+      objectReference: {fileID: 0}
     - target: {fileID: 4311456518288748170, guid: 396ac43de0200d348bb8cdf7588ffc52, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4
@@ -210090,11 +210114,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5647985133145020278, guid: 396ac43de0200d348bb8cdf7588ffc52, type: 3}
       propertyPath: Priority
-      value: 97
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 5647985133145020278, guid: 396ac43de0200d348bb8cdf7588ffc52, type: 3}
       propertyPath: m_Volume
-      value: 0.29
+      value: 0.165
       objectReference: {fileID: 0}
     - target: {fileID: 5647985133145020278, guid: 396ac43de0200d348bb8cdf7588ffc52, type: 3}
       propertyPath: m_Resource
@@ -210105,6 +210129,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 396ac43de0200d348bb8cdf7588ffc52, type: 3}
+--- !u!1001 &967191679236860267
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1358718421185141118, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_Name
+      value: EnemyAudioPlayer
+      objectReference: {fileID: 0}
+    - target: {fileID: 2229083363262988232, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: Priority
+      value: 42
+      objectReference: {fileID: 0}
+    - target: {fileID: 2229083363262988232, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_Volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969556632957489305, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969556632957489305, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.551
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969556632957489305, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969556632957489305, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969556632957489305, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969556632957489305, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969556632957489305, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969556632957489305, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969556632957489305, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6969556632957489305, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5a40320d37f47434eaf8e64f7ff9847d, type: 3}
 --- !u!1001 &1736596392136143109
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -210113,6 +210202,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 582051587188661215, guid: 878ed6df46852fc4789300f2f0e1f638, type: 3}
+      propertyPath: orthographic size
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 1625167918005772079, guid: 878ed6df46852fc4789300f2f0e1f638, type: 3}
       propertyPath: m_Name
       value: Main Camera
@@ -210190,6 +210283,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3685594692577444799, guid: 71ae10596454c5944b1a9cabfa8f43bc, type: 3}
+      propertyPath: spawnAmount
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3685594692577444799, guid: 71ae10596454c5944b1a9cabfa8f43bc, type: 3}
       propertyPath: spawnRadius
       value: 4
       objectReference: {fileID: 0}
@@ -210219,7 +210316,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3685594692577444799, guid: 71ae10596454c5944b1a9cabfa8f43bc, type: 3}
       propertyPath: spawnInterval
-      value: 0.8
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3685594692577444799, guid: 71ae10596454c5944b1a9cabfa8f43bc, type: 3}
       propertyPath: enableDebugKeys
@@ -210310,5 +210407,6 @@ SceneRoots:
   - {fileID: 896476622}
   - {fileID: 787735813}
   - {fileID: 620449587063578668}
+  - {fileID: 967191679236860267}
   - {fileID: 129853457323692286}
   - {fileID: 261810045629448199}

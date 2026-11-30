@@ -222,9 +222,11 @@ MonoBehaviour:
   maxHP: 10
   currentHP: 0
   timer: {fileID: 0}
+  enemyAudioPlayer: {fileID: 0}
   healthScale: 1
   xpReward: 5
   xpScale: 1
+  xpDropRate: 0.2
   moneyReward: 1
   killReward: 1
   expPrefab: {fileID: 1333049728427612191, guid: 87ae6caf24d6989448d2900d920c7a95, type: 3}
@@ -239,8 +241,8 @@ MonoBehaviour:
   useHitFlash: 1
   hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.1
-  audioSource: {fileID: -745724542126164848}
-  hitSound: {fileID: 8300000, guid: 0f5a45f6cc2087f488113e76105a616d, type: 3}
+  audioSource: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 32fa9af2ab6c5bb47b205ba0d34dc589, type: 3}
   deathSound: {fileID: 8300000, guid: 0f5a45f6cc2087f488113e76105a616d, type: 3}
   onDie:
     m_PersistentCalls:
