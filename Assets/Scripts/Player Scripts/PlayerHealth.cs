@@ -208,6 +208,14 @@ public class PlayerHealth : MonoBehaviour
         Heal(healAmount);
     }
 
+    public void MaxHPChange(int amount)
+    {
+        maxHP += amount;
+        if (maxHP <= 1)
+            maxHP = 1;
+        if (maxHP < currentHP)
+            currentHP = maxHP;
+    }
     public void TakeDamage(int amount)
     {
         if (isDead == true)

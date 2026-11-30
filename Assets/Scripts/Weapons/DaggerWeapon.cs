@@ -9,6 +9,7 @@ public class DaggerWeapon : MonoBehaviour
     public GameObject slashPrefab;
     public SpriteRenderer playerSpriteRenderer;
     public PlayerWeapons playerweapons;
+    public PlayerHealth playerHealth;
 
 
     [Header("Animation")]
@@ -31,7 +32,7 @@ public class DaggerWeapon : MonoBehaviour
     public int killCount = 0;
     public int killGoal = 10;
     public int damageGrowth = 1;
-    public int multishot = 0;
+    public int multishot = 1;
 
     [Header("Slash Position")]
     public float slashOffsetX = 0.5f;
@@ -76,6 +77,7 @@ public class DaggerWeapon : MonoBehaviour
             playerweapons = gameObject.GetComponent<PlayerWeapons>();
 
         }
+
 
 
 
@@ -144,7 +146,7 @@ public class DaggerWeapon : MonoBehaviour
     {
         // Call the function that performs the melee slash.
 
-        PerformSlash();
+        StartCoroutine(PlayAttacks(0.1f));
 
         // Call the function that plays the attack animation.
 
@@ -185,9 +187,24 @@ public class DaggerWeapon : MonoBehaviour
             damage += damageGrowth;
             if (showDebugLogs == true)
                 Debug.Log("Damage increased to " + damage);
+            
+            playerHealth.MaxHPChange(-10);
+            
         }
     }
 
+    IEnumerator PlayAttacks(float delayInSeconds)
+    {
+
+
+        for (int i = 0; i < multishot; i++)
+        {
+            slashOffsetY *= Random.Range(-0.5f, 0.5f);
+            PerformSlash();
+
+            yield return new WaitForSeconds(delayInSeconds);
+        }
+    }
     private void PerformSlash()
     {
         if (slashPrefab == null)
@@ -202,7 +219,7 @@ public class DaggerWeapon : MonoBehaviour
 
         // Choose which direction the slash should appear.
         float direction = facingRight ? 1f : -1f;
-
+        
         Vector3 localSpawnPosition = new Vector3(slashOffsetX * direction, slashOffsetY, 0f);
 
         // Create the slash as a child of the player.
