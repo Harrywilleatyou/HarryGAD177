@@ -7,12 +7,14 @@ public class PlayerWeapons : MonoBehaviour
     public int bowWeaponLevel = 0;
     public int tomeWeaponLevel = 0;
     public int daggerWeaponLevel = 0;
+    public int axeWeaponLevel = 1;
 
     [Header("References")]
     public FistWeapon fistWeapon;
     public TomeWeapon tomeWeapon;
     public BowWeapon bowWeapon;
     public DaggerWeapon daggerWeapon;
+    public AxeWeapon axeWeapon;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -58,6 +60,12 @@ public class PlayerWeapons : MonoBehaviour
                 {
                     daggerWeaponLevel++;
                     daggerWeapon.ItemDaggerBoost(daggerWeaponLevel);
+                    break;
+                }
+            case "Throwing Axe":
+                {
+                    axeWeaponLevel++;
+                    axeWeapon.ItemAxeBoost(axeWeaponLevel);
                     break;
                 }
 

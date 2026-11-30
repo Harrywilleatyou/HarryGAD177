@@ -54,6 +54,7 @@ public class LevelMenu : MonoBehaviour
         weapons.Add("Bow and Arrow");
         weapons.Add("Unholy Tome");
         weapons.Add("Sacrifical Dagger");
+        weapons.Add("Throwing Axe");
 
         buttonText1 = GetObtainedItems();
         buttonText2 = GetObtainedItems();
