@@ -39,7 +39,7 @@ public class BowWeapon : MonoBehaviour
 
     [Header("Slash Position")]
     public float slashOffsetX = 0f;
-    public float slashOffsetY = 1f;
+    public float slashOffsetY = 0.2f;
 
     [Header("Debug")]
     public bool showDebugLogs = false;
@@ -261,7 +261,7 @@ public class BowWeapon : MonoBehaviour
         if (audioSource != null && shootSound == true)
         {
             float t = Mathf.InverseLerp(0.75f, 2.5f, cooldown);
-            audioSource.pitch = Mathf.Lerp(3.34f, 1f, t);
+            audioSource.pitch = Mathf.Lerp(2f, 1f, t);
             
             audioSource.PlayOneShot(bowShoot);
         }

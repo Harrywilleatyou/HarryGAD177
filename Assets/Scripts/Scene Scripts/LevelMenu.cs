@@ -6,6 +6,7 @@ using TMPro;
 public class LevelMenu : MonoBehaviour
 {
     public GameObject levelMenu;
+    public GameObject xpChecker;
     public string option1;
     public string option2;
     public string option3;

@@ -207850,6 +207850,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelMenu: {fileID: 0}
+  xpChecker: {fileID: 8705445035162130204, guid: 3eaf498fe2e61ad4a8e20fd887a23dc9, type: 3}
   option1: 
   option2: 
   option3: 
@@ -208239,7 +208240,7 @@ MonoBehaviour:
   maxSpeed: 0.75
   minSpeed: 3.5
   slashOffsetX: 0
-  slashOffsetY: 0.4
+  slashOffsetY: 0.2
   showDebugLogs: 0
   attackTimer: 0
 --- !u!82 &1389536093

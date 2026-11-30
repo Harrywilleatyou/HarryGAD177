@@ -59,6 +59,10 @@ public class PlayerExperience : MonoBehaviour
 
     private void Update()
     {
+        if (currentXP >= xpToNextLevel && Time.deltaTime > 0)
+        {
+            LevelUp();
+        }
         if (enableDebugKeys == true)
         {
             HandleDebugInput();
@@ -67,6 +71,8 @@ public class PlayerExperience : MonoBehaviour
 
     private void HandleDebugInput()
     {
+        
+
         if (Keyboard.current == null)
         {
             return;
@@ -140,17 +146,9 @@ public class PlayerExperience : MonoBehaviour
         levelScreen.SetActive(true);
         levelMenu = levelScreen.GetComponent<LevelMenu>();
         levelMenu.OpenLevelMenu();
-        // TODO: Check whether the player still has enough XP to level up again.
-        // If they do, call LevelUp again.
-        // This is recursion: a function calling itself.
-        // Careful...do this one last as it can crash Unity.
-
-        if (currentXP >= xpToNextLevel)
-        {
-            LevelUp();
-        }
-
+              
         // TODO: Call the function that updates the XP UI.
+
 
         UpdateXpUI();
         Debug.Log("level is now " + level);
