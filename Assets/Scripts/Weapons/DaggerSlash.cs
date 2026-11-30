@@ -40,6 +40,7 @@ public class DaggerSlash : MonoBehaviour
         }
         velocity = daggerWeapon.velocity;
         pierce = daggerWeapon.pierce;
+        damage = daggerWeapon.damage;
         transform.SetParent(null);
         facingRight = daggerWeapon.facingRight;
     }

@@ -40,6 +40,7 @@ public class ArrowShoot : MonoBehaviour
         }
         velocity = bowWeapon.velocity;
         pierce = bowWeapon.pierce;
+        damage = bowWeapon.damage;
         moveDirection = bowWeapon.arrowDirection;
         transform.SetParent(null);
     }

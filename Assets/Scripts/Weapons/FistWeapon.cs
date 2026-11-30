@@ -30,7 +30,7 @@ public class FistWeapon : MonoBehaviour
     public float fistScale = 1f;
 
     [Header("Slash Position")]
-    public float slashOffsetX = 1f;
+    public float slashOffsetX = 1.4f;
     public float slashOffsetY = 0f;
 
     [Header("Slash Visual")]
