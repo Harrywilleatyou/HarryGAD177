@@ -16,6 +16,7 @@ public class Timer : MonoBehaviour
     public EnemySpawner enemySpawner;
     public int spawnedEnemy = 1;
     public float scaleMult = 1f;
+    public float xpMult = 1f;
 
     [Header("Debug")]
     public bool enableDebugKeys = false;
@@ -79,6 +80,7 @@ public class Timer : MonoBehaviour
         {
             cooldownTimer = difficultyCooldown;
             scaleMult += 0.3f;
+            xpMult += 0.5f;
             enemySpawner.spawnRateMult += 0.1f;
             
         }

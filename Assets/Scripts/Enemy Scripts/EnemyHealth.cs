@@ -407,7 +407,8 @@ public class EnemyHealth : MonoBehaviour
 
     public void XpScale()
     {
-        xpReward = Mathf.CeilToInt(xpReward * timer.scaleMult);
+        
+        xpReward = Mathf.CeilToInt(xpReward * timer.xpMult);
         if (showScaleDebugLogs == true)
             if (showScaleDebugLogs == true)
             {
