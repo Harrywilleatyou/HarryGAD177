@@ -12,6 +12,9 @@ public class PlayerHealth : MonoBehaviour
     [Header("Health")]
     public int maxHP = 100;
     public int currentHP;
+    public float regenTimer = 0f;
+    public float regenTimerMax = 10f;
+    public int regenAmount = 1;
 
     [Header("IFrames")]
     public float iFrame = 1;
@@ -117,6 +120,8 @@ public class PlayerHealth : MonoBehaviour
         HandleDebugInput();
         if (iFrame < iFrameMax)
             iFrame++;
+        RegenerateHealth();
+        
     }
 
     private void HandleDebugInput()
@@ -423,4 +428,18 @@ public class PlayerHealth : MonoBehaviour
             gameManager.GameOver();
         }
     }
+
+    private void RegenerateHealth()
+    {
+        regenTimer += Time.deltaTime;
+        if (regenTimer >= regenTimerMax)
+        {
+            currentHP += regenAmount;
+            if (currentHP > maxHP)
+                currentHP = maxHP;
+            regenTimer = 0;
+            UpdateHealthUI();
+        }
+    }
+
 }
