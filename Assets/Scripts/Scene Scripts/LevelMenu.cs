@@ -78,6 +78,11 @@ public class LevelMenu : MonoBehaviour
         weapons.Add("Unholy Tome");
         weapons.Add("Sacrifical Dagger");
         weapons.Add("Throwing Axe");
+        weapons.Add("Negative Heart");
+        weapons.Add("False Marrow");
+        weapons.Add("Dragon's Feather");
+        weapons.Add("Echoing Maddness");
+        weapons.Add("Eye of Yog");
 
         buttonText1 = GetObtainedItems();
         buttonText2 = GetObtainedItems();
@@ -111,12 +116,7 @@ public class LevelMenu : MonoBehaviour
         weapons.Remove(weapons[tempRandom]);
         return result;
     }
-    public void GenerateLevelOptions()
-    {
-        // TODO: Make a list of items with an assigned result each and roll. Add the rolled item to first slot then remove from list and roll for next. After all 3 rolls add back items that have a level lower than 8.
-        return;
-        
-    }
+  
 
     public void LevelOptionOne()
     {

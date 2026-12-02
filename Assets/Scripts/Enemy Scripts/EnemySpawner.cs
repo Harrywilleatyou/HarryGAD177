@@ -277,8 +277,8 @@ public class EnemySpawner : MonoBehaviour
             else
             {
                 enemySpawned -= enemy1Chance;
-                if (enemySpawned <= enemy3Chance)
-                    enemyPrefab = enemyPrefab3;
+                if (enemySpawned <= enemy2Chance)
+                    enemyPrefab = enemyPrefab2;
                 else
                 {
                     enemySpawned -= enemy2Chance;
