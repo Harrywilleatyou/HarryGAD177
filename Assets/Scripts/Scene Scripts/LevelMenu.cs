@@ -15,6 +15,8 @@ public class LevelMenu : MonoBehaviour
     public int maxWeight;
     public int itemRoll;
 
+    public int rerolls = 1;
+
     [Header("Item Enhanceability")]
     public int fistEnhanceability = 1;
     public int bowEnhanceability = 1;
@@ -24,10 +26,12 @@ public class LevelMenu : MonoBehaviour
     public string buttonText1;
     public string buttonText2;
     public string buttonText3;
+    public string rerollAmountText;
 
     public TextMeshProUGUI buttonTMP1;
     public TextMeshProUGUI buttonTMP2;
     public TextMeshProUGUI buttonTMP3;
+    public TextMeshProUGUI rerollAmountTMP;
 
     [SerializeField] private List<string> weapons = new List<string>();
 
@@ -46,10 +50,28 @@ public class LevelMenu : MonoBehaviour
     private void OnEnable()
     {
         RegenerateChoices();
+        
+    }
+
+    public void RerollText()
+    {
+        rerollAmountText = ("Rerolls: " + rerolls);
+        rerollAmountTMP.text = rerollAmountText;
+    }
+
+    public void RerollChoices()
+    {
+        if (rerolls <= 0)
+        {
+            return;
+        }
+        rerolls--;
+        RegenerateChoices();
     }
 
     void RegenerateChoices()
     {
+        RerollText();
         weapons.Clear();
         weapons.Add("Fists");
         weapons.Add("Bow and Arrow");
@@ -69,6 +91,8 @@ public class LevelMenu : MonoBehaviour
     public void OpenLevelMenu()
     {
         Time.timeScale = 0f;
+        rerolls++;
+        RerollText();
     }
 
     public void CloseLevelMenu()

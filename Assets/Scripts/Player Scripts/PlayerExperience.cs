@@ -103,10 +103,7 @@ public class PlayerExperience : MonoBehaviour
         // TODO: Check whether the player has enough XP to level up.
         // If they do, call the LevelUp function.
 
-        if (currentXP >= xpToNextLevel)
-        {
-            LevelUp();
-        }
+        
 
         // TODO: Call the function that updates the XP UI.
         UpdateXpUI();
@@ -126,7 +123,7 @@ public class PlayerExperience : MonoBehaviour
         // TODO: Increase the player's level by 1.
 
         level = level + 1;
-
+        
         // TODO: Print the player's new level to the Console.
 
         if (xpDebugLog == true)
@@ -145,6 +142,7 @@ public class PlayerExperience : MonoBehaviour
 
         levelScreen.SetActive(true);
         levelMenu = levelScreen.GetComponent<LevelMenu>();
+       
         levelMenu.OpenLevelMenu();
               
         // TODO: Call the function that updates the XP UI.
