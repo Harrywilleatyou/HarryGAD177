@@ -7,7 +7,8 @@ public class TomeAura : MonoBehaviour
     public float attackTimer = 0f;
     public float cooldown = 1;
     public int damage;
-    public float radius = 1.6f;
+    public float defaultRadius = 1.7f;
+    public float radius = 1.7f;
 
     [Header("References")]
     public TomeWeapon tomeWeapon;
@@ -37,6 +38,7 @@ public class TomeAura : MonoBehaviour
                 Debug.Log("Game Object found " + playerweapons);
         }
         initialScale = transform.localScale;
+
     }
 
     // Update is called once per frame
@@ -51,7 +53,8 @@ public class TomeAura : MonoBehaviour
 
             }
             scaleMult = tomeWeapon.auraScale;
-            
+            radius = defaultRadius * tomeWeapon.auraScale;
+
             attackTimer -= Time.deltaTime;
 
             mainScale = initialScale * scaleMult;

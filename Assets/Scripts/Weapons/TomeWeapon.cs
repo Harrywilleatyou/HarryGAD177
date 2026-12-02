@@ -101,38 +101,42 @@ public class TomeWeapon : MonoBehaviour
             case 2:
                 {
                     damage += 2;
+                    cooldown -= 0.15f;
                     break;
                 }
             case 3:
                 {
-                    cooldown -= 0.2f;
+                    auraScale = 1.2f;
+                    cooldown -= 0.25f;
                     break;
                 }
             case 4:
                 {
-                    auraScale = 1.3f;
+                    damage += 2;
+                    cooldown -= 0.15f;
                     break;
                 }
             case 5:
                 {
-                    damage += 2;
-                    cooldown -= 0.1f;
+                    cooldown -= 0.15f;
+                    auraScale = 1.5f;
                     break;
                 }
             case 6:
                 {
-                    auraScale = 1.8f;
+                    damage += 5;
                     break;
                 }
             case 7:
                 {
                     damage += 2;
+                    cooldown -= 0.15f;
                     break;
                 }
             case 8:
                 {
-                    damage += 3;
-                    auraScale = 2.2f;
+                    damage += 2;
+                    auraScale = 2f;
                     cooldown -= 0.15f;
                     break;
                 }
