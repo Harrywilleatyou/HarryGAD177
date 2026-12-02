@@ -242,12 +242,11 @@ public class EnemyHealth : MonoBehaviour
         }
 
         // TODO: Change the SpriteRenderer's colour to the hit flash colour.
-        if (showDebugLogs == false)
-            Debug.Log(spriteRenderer.color);
+        
 
         spriteRenderer.color = hitFlashColor;
 
-        if (showDebugLogs == false)
+        if (showDebugLogs == true)
             Debug.Log(spriteRenderer.color);
 
         yield return new WaitForSeconds(flashDuration);

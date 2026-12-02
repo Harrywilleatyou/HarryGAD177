@@ -25,7 +25,9 @@ public class EnemyChase : MonoBehaviour
     public bool faceRightByDefault = true;
 
     private Rigidbody2D rb;
-    private Vector2 moveDirection;
+    public Vector2 moveDirection;
+
+    public bool showDebugLogs = true;
 
     private void Awake()
     {
@@ -45,7 +47,7 @@ public class EnemyChase : MonoBehaviour
         // If it is, get the SpriteRenderer from this GameObject or its children.
         if (spriteRenderer == null)
         {
-            spriteRenderer = GetComponent<SpriteRenderer>();
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
 
     }
@@ -84,7 +86,7 @@ public class EnemyChase : MonoBehaviour
        
         
 
-        Vector2 moveDirection = (playerbody.position - (Vector2)transform.position).normalized;
+        moveDirection = (playerbody.position - (Vector2)transform.position).normalized;
 
 
         // TODO: Move the enemy using moveDirection and moveSpeed.
@@ -92,33 +94,14 @@ public class EnemyChase : MonoBehaviour
 
         // TODO: Call the function that updates the animation.
 
-        UpdateAnimation();  
+         
 
         // TODO: Call the function that updates the sprite direction.
         UpdateSpriteFlip();
 
     }
 
-    private void UpdateAnimation()
-    {
-        if (animator == null)
-        {
-            return;
-        }
-
-
-
-        // TODO: Update the Animator's isMoving parameter.
-
-        if (rb.linearVelocity.x != 0 || rb.linearVelocity.y != 0) 
-        {
-            animator.SetBool("isMoving", true);
-        }
-        else
-        {
-            animator.SetBool("isMoving", false);
-        }
-    }
+    
 
     private void UpdateSpriteFlip()
     {
@@ -127,16 +110,21 @@ public class EnemyChase : MonoBehaviour
             return;
         }
 
+        
         // Only change direction when moving left or right.
         if (moveDirection.x > 0f)
         {
-            // TODO: Set flipX so the enemy faces right.
+            if (showDebugLogs == true)
+                Debug.Log(moveDirection);
             spriteRenderer.flipX = !faceRightByDefault;
+            
 
         }
         else if (moveDirection.x < 0f)
         {
             // TODO: Set flipX so the enemy faces left.
+            if (showDebugLogs == true)
+                Debug.Log(moveDirection);
             spriteRenderer.flipX = faceRightByDefault;
 
         }

@@ -301,7 +301,7 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        int roll = Random.Range(1, 5);
+        int roll = Random.Range(0, 4);
 
         switch (roll)
         {

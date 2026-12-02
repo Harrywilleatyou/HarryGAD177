@@ -56,7 +56,7 @@ public class Timer : MonoBehaviour
             enemySpawner.spawnRateMult = 1.5f;
             SpawnWave2();
         }
-        else if (timePassed > 360 && timePassed < 361)
+        else if (timePassed > 360)
         {
             SpawnWave0();
             enemySpawner.spawnAmount = 7;
