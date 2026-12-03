@@ -129,7 +129,7 @@ public class FistWeapon : MonoBehaviour
             case 2:
                 {
                     cooldown -= 0.1f;
-                    damage += 3;
+                    baseDamage += 3;
                     break;
                 }
             case 3:
@@ -139,7 +139,7 @@ public class FistWeapon : MonoBehaviour
                 }
             case 4:
                 {
-                    damage += 5;
+                    baseDamage += 5;
                     fistScale = 1.3f;
                     break;
                 }
@@ -150,19 +150,19 @@ public class FistWeapon : MonoBehaviour
                 }
             case 6:
                 {
-                    damage += 5;
+                    baseDamage += 5;
                     fistScale = 1.6f;
                     slashOffsetX = 1.5f;
                     break;
                 }
             case 7:
                 {
-                    damage += 5;
+                    baseDamage += 5;
                     break;
                 }
             case 8:
                 {
-                    damage += 5;
+                    baseDamage += 5;
                     fistScale = 2f;
                     cooldown -= 0.15f;
 

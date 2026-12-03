@@ -289,7 +289,7 @@ public class BowWeapon : MonoBehaviour
                 }
             case 3:
                 {
-                    damage += 5;
+                    baseDamage += 5;
                     break;
                 }
             case 4:
@@ -301,13 +301,13 @@ public class BowWeapon : MonoBehaviour
                 }
             case 5:
                 {
-                    damage += 5;
+                    baseDamage += 5;
                     break;
                 }
             case 6:
                 {
                     pierce++;
-                    damage += 3;
+                    baseDamage += 3;
                     break;
                 }
             case 7:
@@ -317,7 +317,7 @@ public class BowWeapon : MonoBehaviour
                 }
             case 8:
                 {
-                    damage += 5;
+                    baseDamage += 5;
                     pierce++;
                     velocity += 5;
                     cooldown -= 0.3f;

@@ -192,7 +192,7 @@ public class DaggerWeapon : MonoBehaviour
                 killGoal += 10;
             else
                 killGoal = 50;
-                damage += damageGrowth;
+                baseDamage += damageGrowth;
             if (showDebugLogs == true)
                 Debug.Log("Damage increased to " + damage);
             

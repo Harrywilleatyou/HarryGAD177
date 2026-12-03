@@ -263,7 +263,7 @@ public class AxeWeapon : MonoBehaviour
 
             case 2:
                 {
-                    damage += 3;
+                    baseDamage += 3;
                     cooldown -= 0.3f;
                     break;
                 }
@@ -275,13 +275,13 @@ public class AxeWeapon : MonoBehaviour
                 }
             case 4:
                 {
-                    damage += 4;
+                    baseDamage += 4;
                     pierce += 1;
                     break;
                 }
             case 5:
                 {
-                    damage += 5;
+                    baseDamage += 5;
                     cooldown -= 0.3f;
                     break;
                 }
@@ -301,7 +301,7 @@ public class AxeWeapon : MonoBehaviour
                     
                     multishot++;
                     cooldown -= 0.2f;
-                    damage += 6;
+                    baseDamage += 6;
                     break;
                 }
         }
