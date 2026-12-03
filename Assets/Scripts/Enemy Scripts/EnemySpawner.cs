@@ -270,7 +270,7 @@ public class EnemySpawner : MonoBehaviour
             
             return;
         }
-        int enemySpawned = Random.Range(0, 100);
+        int enemySpawned = Random.Range(0, 101);
 
         if (enemySpawned <= enemy0Chance)
             enemyPrefab = enemyPrefab0;
@@ -306,37 +306,38 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        int roll = Random.Range(0, 4);
-
-        switch (roll)
-        {
-            case 1:
-                spawnRangeUp = 8;
-                spawnRangeSide = 1;
-                spawnDistanceX = 17;
-                spawnDistanceY = 0;
-                break;
-            case 2:
-                spawnRangeUp = 1;
-                spawnRangeSide = 12;
-                spawnDistanceX = 0;
-                spawnDistanceY = 9;
-                break;
-            case 3:
-                spawnRangeUp = 8;
-                spawnRangeSide = 1;
-                spawnDistanceX = -17;
-                spawnDistanceY = 0;
-                break;
-            case 4:
-                spawnRangeUp = 1;
-                spawnRangeSide = 12;
-                spawnDistanceX = 0;
-                spawnDistanceY = -9;
-                break;
-        }
+        
         for (int i = 0; i < spawnAmount; i++)
         {
+            int roll = Random.Range(0, 5);
+
+            switch (roll)
+            {
+                case 1:
+                    spawnRangeUp = 8;
+                    spawnRangeSide = 1;
+                    spawnDistanceX = 17;
+                    spawnDistanceY = 0;
+                    break;
+                case 2:
+                    spawnRangeUp = 1;
+                    spawnRangeSide = 12;
+                    spawnDistanceX = 0;
+                    spawnDistanceY = 9;
+                    break;
+                case 3:
+                    spawnRangeUp = 8;
+                    spawnRangeSide = 1;
+                    spawnDistanceX = -17;
+                    spawnDistanceY = 0;
+                    break;
+                case 4:
+                    spawnRangeUp = 1;
+                    spawnRangeSide = 12;
+                    spawnDistanceX = 0;
+                    spawnDistanceY = -9;
+                    break;
+            }
             // Generate a random position inside the spawn radius.
             Vector2 randomOffsetY = Random.insideUnitCircle * spawnRangeUp;
             Vector2 randomOffsetX = Random.insideUnitCircle * spawnRangeSide;
@@ -345,17 +346,10 @@ public class EnemySpawner : MonoBehaviour
             // this GameObject's position and randomOffset.
             Vector3 spawnPosition = new Vector3(this.transform.position.x + randomOffsetX.x, this.transform.position.y + randomOffsetY.y, this.transform.position.z);
 
-            int posFlip = Random.Range(0, 2);
-            if (posFlip == 1)
-            {
+            
                 spawnPosition.x += spawnDistanceX;
                 spawnPosition.y += spawnDistanceY;
-            }
-            else
-            {
-                spawnPosition.x -= spawnDistanceX;
-                spawnPosition.y -= spawnDistanceY;
-            }
+            
 
                 // TODO: Instantiate enemyPrefab at spawnPosition.
                 // Store the newly created GameObject in enemyObject.
