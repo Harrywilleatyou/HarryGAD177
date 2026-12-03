@@ -269,7 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2335885e2aa70cf4a8fd3e4a9b6e47be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDamageOnTouch
-  contactDamage: 7
+  contactDamage: 5
   applyKnockback: 0
   knockbackDistance: 0.5
   audioSource: {fileID: 14080629344158745}
