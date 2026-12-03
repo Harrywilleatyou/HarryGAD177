@@ -1,8 +1,9 @@
 using NUnit.Framework;
-using UnityEngine;
-using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 public class LevelMenu : MonoBehaviour
 {
     public GameObject levelMenu;
@@ -32,13 +33,20 @@ public class LevelMenu : MonoBehaviour
     public TextMeshProUGUI buttonTMP2;
     public TextMeshProUGUI buttonTMP3;
     public TextMeshProUGUI rerollAmountTMP;
+    public GameObject ui;
+    public AudioSource uiAudio;
+    public AudioClip buttonSound;
 
     [SerializeField] private List<string> weapons = new List<string>();
 
     void Start()
     {
         playerWeapons = FindAnyObjectByType<PlayerWeapons>();
-        
+        if (uiAudio == null)
+        {
+            uiAudio = ui.GetComponent<AudioSource>();
+
+        }
     }
 
     // Update is called once per frame
@@ -111,7 +119,7 @@ public class LevelMenu : MonoBehaviour
 
     public string GetObtainedItems()
     {
-        int tempRandom = Random.Range(0, weapons.Count);
+        int tempRandom = Random.Range(0, weapons.Count+1);
         string result = weapons[tempRandom];
         weapons.Remove(weapons[tempRandom]);
         return result;
@@ -120,17 +128,33 @@ public class LevelMenu : MonoBehaviour
 
     public void LevelOptionOne()
     {
+        PlayButtonSound();
         playerWeapons.ItemLevelUp(buttonText1);
         CloseLevelMenu();
     }
     public void LevelOptionTwo()
     {
+        PlayButtonSound();
         playerWeapons.ItemLevelUp(buttonText2);
         CloseLevelMenu();
     }
     public void LevelOptionThree()
     {
+        PlayButtonSound();
         playerWeapons.ItemLevelUp(buttonText3);
         CloseLevelMenu();
+    }
+
+    private void PlayButtonSound()
+    {
+        if (uiAudio == null)
+        {
+            return;
+        }
+
+
+        if (!uiAudio.isPlaying)
+            uiAudio.PlayOneShot(buttonSound);
+        
     }
 }

@@ -11,6 +11,8 @@ public class PlayerExperience : MonoBehaviour
     public int level = 1;
     public int currentXP = 0;
     public int xpToNextLevel = 10;
+    public AudioSource audioSource;
+    public AudioClip xpSound;
 
     [Header("XP UI")]
     public Slider xpSlider;
@@ -54,6 +56,10 @@ public class PlayerExperience : MonoBehaviour
         {
             Debug.Log("Starting Level: " + level);
             Debug.Log("Starting XP: " + currentXP);
+        }
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
         }
     }
 
@@ -103,7 +109,7 @@ public class PlayerExperience : MonoBehaviour
         // TODO: Check whether the player has enough XP to level up.
         // If they do, call the LevelUp function.
 
-        
+        PlayExperienceSound();
 
         // TODO: Call the function that updates the XP UI.
         UpdateXpUI();
@@ -217,5 +223,22 @@ public class PlayerExperience : MonoBehaviour
             gameOverLevelText.text = "Level: " + level;
         }
 
+    }
+    private void PlayExperienceSound()
+    {
+        if (audioSource == null)
+        {
+            return;
+        }
+
+        if (xpSound == null)
+        {
+            return;
+        }
+
+        if (!audioSource.isPlaying)
+            audioSource.PlayOneShot(xpSound);
+
+        
     }
 }

@@ -15,7 +15,7 @@ public class PlayerHealth : MonoBehaviour
     public float regenTimer = 0f;
     public float regenTimerMax = 10f;
     public int regenAmount = 1;
-    public float defense = 0;
+    public float defense = 1;
 
     [Header("IFrames")]
     public float iFrame = 1;
@@ -54,6 +54,7 @@ public class PlayerHealth : MonoBehaviour
     public PlayerMovement movement;
     public SingleMeleeAutoAttack meleeAutoAttack;
     public GameManager gameManager;
+    public Rigidbody2D rigidbody;
 
     [Header("Debug")]
     public bool enableDebugKeys = false;
@@ -111,6 +112,8 @@ public class PlayerHealth : MonoBehaviour
         {
             audioSource = GetComponent<AudioSource>();
         }
+
+        rigidbody = GetComponent<Rigidbody2D>();
 
         SetupHealthUI();
         UpdateHealthUI();
@@ -393,7 +396,7 @@ public class PlayerHealth : MonoBehaviour
         {
             Debug.Log("PlayerHealth: Player died!");
         }
-
+        rigidbody.simulated = false;
         PlayDeathSound();
 
         if (disableMovementOnDeath == true && movement != null)
