@@ -57,7 +57,7 @@ public class LevelMenu : MonoBehaviour
 
     private void OnEnable()
     {
-        RegenerateChoices();
+        
         
     }
 
@@ -105,7 +105,7 @@ public class LevelMenu : MonoBehaviour
     {
         Time.timeScale = 0f;
         rerolls++;
-        RerollText();
+        RegenerateChoices();
     }
 
     public void CloseLevelMenu()
