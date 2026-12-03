@@ -172,4 +172,5 @@ public class PlayerMovement : MonoBehaviour
             Debug.Log("Walk sound played.");
         }
     }
+    
 }

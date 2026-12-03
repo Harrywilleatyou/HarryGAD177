@@ -37,6 +37,7 @@ public class MeleeSlash : MonoBehaviour
         // TODO: Set damage to the damageAmount passed into this function.
         damage = damageAmount;
 
+
     }
 
     private void OnTriggerEnter2D(Collider2D other)

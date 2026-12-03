@@ -10,11 +10,12 @@ public class PlayerHealth : MonoBehaviour
     // Complete each section marked TODO.
 
     [Header("Health")]
-    public int maxHP = 100;
-    public int currentHP;
+    public float maxHP = 100;
+    public float currentHP;
     public float regenTimer = 0f;
     public float regenTimerMax = 10f;
     public int regenAmount = 1;
+    public float defense = 0;
 
     [Header("IFrames")]
     public float iFrame = 1;
@@ -221,7 +222,7 @@ public class PlayerHealth : MonoBehaviour
         if (maxHP < currentHP)
             currentHP = maxHP;
     }
-    public void TakeDamage(int amount)
+    public void TakeDamage(float amount)
     {
         if (isDead == true)
         {
@@ -230,7 +231,7 @@ public class PlayerHealth : MonoBehaviour
 
         // TODO: Subtract the damage amount from the player's current health.
 
-        currentHP -= amount;
+        currentHP -= amount * defense;
 
         iFrame = 0;
         // TODO: Check whether the player's health is below zero.

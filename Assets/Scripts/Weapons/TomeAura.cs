@@ -49,7 +49,7 @@ public class TomeAura : MonoBehaviour
             if (attackTimer <= 0f)
             {
                 TriggerDamage();
-                attackTimer = cooldown;
+                attackTimer = cooldown / playerweapons.globalCooldownMult;
 
             }
             scaleMult = tomeWeapon.auraScale;
@@ -79,7 +79,7 @@ public class TomeAura : MonoBehaviour
             // 3. Get the enemy script and call your function
             if (hit.TryGetComponent<EnemyHealth>(out EnemyHealth enemy))
             {
-                damage = tomeWeapon.damage;
+                damage = Mathf.RoundToInt(tomeWeapon.damage * playerweapons.globalDamageMult);
                 enemy.TakeDamage(damage);
             }
         }

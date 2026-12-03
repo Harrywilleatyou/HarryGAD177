@@ -15,12 +15,14 @@ public class AxeWeapon : MonoBehaviour
 
     [Header("Facing")]
     public bool facingRight = true;
-    public bool faceRightByDefault = true;
+    public bool faceLeftByDefault = false;
 
     [Header("Attack Settings")]
     public bool attacksEnabled = true;
     public int damage = 7;
     public float cooldown = 2.3f;
+    public int baseDamage = 7;
+    public float baseCooldown = 2.3f;
     public float maxSpeed = 0.5f;
     public float minSpeed = 3f;
     public int pierce = 3;
@@ -91,7 +93,7 @@ public class AxeWeapon : MonoBehaviour
         }
 
         // Check whether the player's sprite faces right by default.
-        if (faceRightByDefault == true)
+        if (faceLeftByDefault == true)
         {
             // TODO: Set facingRight based on whether the SpriteRenderer is flipped
             if (playerSpriteRenderer.flipX == false)
@@ -127,6 +129,7 @@ public class AxeWeapon : MonoBehaviour
 
 
             // Reset attackTimer to the cooldown value.
+            cooldown = baseCooldown / playerweapons.globalCooldownMult;
             attackTimer = cooldown;
 
         }
@@ -176,6 +179,7 @@ public class AxeWeapon : MonoBehaviour
         for (int i = 0; i < multishot; i++)
         {
             PerformSlash();
+            
              
             yield return new WaitForSeconds(delayInSeconds);
         }
@@ -238,6 +242,7 @@ public class AxeWeapon : MonoBehaviour
         // If it exists, call Initialize and give it the player's damage.
         if (axe != null)
         {
+            damage = Mathf.RoundToInt(baseDamage * playerweapons.globalDamageMult);
             axe.Initialize(damage);
         }
 
@@ -258,7 +263,7 @@ public class AxeWeapon : MonoBehaviour
 
             case 2:
                 {
-                    damage += 2;
+                    damage += 3;
                     cooldown -= 0.3f;
                     break;
                 }
@@ -270,18 +275,19 @@ public class AxeWeapon : MonoBehaviour
                 }
             case 4:
                 {
-                    
-                    pierce += 2;
+                    damage += 4;
+                    pierce += 1;
                     break;
                 }
             case 5:
                 {
-                    damage += 3;
+                    damage += 5;
                     cooldown -= 0.3f;
                     break;
                 }
             case 6:
                 {
+                    cooldown -= 0.2f;
                     multishot++;
                     break;
                 }
@@ -295,7 +301,7 @@ public class AxeWeapon : MonoBehaviour
                     
                     multishot++;
                     cooldown -= 0.2f;
-                    damage += 3;
+                    damage += 6;
                     break;
                 }
         }

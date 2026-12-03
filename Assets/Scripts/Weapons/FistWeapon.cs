@@ -1,5 +1,6 @@
 
 using System.Collections;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -24,7 +25,9 @@ public class FistWeapon : MonoBehaviour
     [Header("Attack Settings")]
     public bool attacksEnabled = true;
     public int damage = 5;
+    public int baseDamage = 5;
     public float cooldown = 0.9f;
+    public float baseCooldown = 0.9f;
     public float maxSpeed = 0.225f;
     public float minSpeed = 1.5f;
     public float fistScale = 1f;
@@ -125,7 +128,8 @@ public class FistWeapon : MonoBehaviour
 
             case 2:
                 {
-                    damage += 2;
+                    cooldown -= 0.1f;
+                    damage += 3;
                     break;
                 }
             case 3:
@@ -135,8 +139,8 @@ public class FistWeapon : MonoBehaviour
                 }
             case 4:
                 {
-                    damage += 3;
-                    fistScale = 1.2f;
+                    damage += 5;
+                    fistScale = 1.3f;
                     break;
                 }
             case 5:
@@ -146,20 +150,22 @@ public class FistWeapon : MonoBehaviour
                 }
             case 6:
                 {
-                    damage += 2;
-                    fistScale = 1.4f;
+                    damage += 5;
+                    fistScale = 1.6f;
+                    slashOffsetX = 1.5f;
                     break;
                 }
             case 7:
                 {
-                    damage += 3;
+                    damage += 5;
                     break;
                 }
             case 8:
                 {
                     damage += 5;
-                    fistScale = 1.7f;
+                    fistScale = 2f;
                     cooldown -= 0.15f;
+
                     break;
                 }
         }
@@ -184,7 +190,9 @@ public class FistWeapon : MonoBehaviour
 
 
             // Reset attackTimer to the cooldown value.
+            cooldown = baseCooldown / playerweapons.globalCooldownMult;
             attackTimer = cooldown;
+            Debug.Log(cooldown);
 
         }
     }
@@ -275,7 +283,9 @@ public class FistWeapon : MonoBehaviour
             }
 
         }
-
+        Vector3 mainScale = new Vector3(1f, 1f, 1f);
+        slashObj.transform.localScale = mainScale * fistScale;
+            
         // TODO: Get the MeleeSlash script from the slash object.
         MeleeSlash slash = slashObj.GetComponent<MeleeSlash>();
 
@@ -283,6 +293,8 @@ public class FistWeapon : MonoBehaviour
         // If it exists, call Initialize and give it the player's damage.
         if (slash != null)
         {
+            damage = Mathf.RoundToInt(baseDamage * playerweapons.globalDamageMult);
+            Debug.Log(damage);
             slash.Initialize(damage);
         }
 

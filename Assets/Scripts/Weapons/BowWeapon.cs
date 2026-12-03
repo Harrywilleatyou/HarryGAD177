@@ -28,8 +28,10 @@ public class BowWeapon : MonoBehaviour
 
     [Header("Attack Settings")]
     public bool attacksEnabled = true;
-    public int damage = 5;
+    public int damage = 7;
     public float cooldown = 2.5f;
+    public int baseDamage = 7;
+    public float baseCooldown = 2.5f;
     public int arrowDelay = 2000;
     public int pierce = 1;
     public int velocity = 20;
@@ -129,6 +131,7 @@ public class BowWeapon : MonoBehaviour
                 attackTimer = maxSpeed;
             else
             {
+                cooldown = baseCooldown / playerweapons.globalCooldownMult;
                 attackTimer = cooldown;
                 Debug.LogWarning("Bow Attack speed somehow out of range");
             }
@@ -221,6 +224,7 @@ public class BowWeapon : MonoBehaviour
         // If it exists, call Initialize and give it the player's damage.
         if (slash != null)
         {
+            damage = Mathf.RoundToInt(baseDamage * playerweapons.globalDamageMult);
             slash.Initialize(damage);
         }
 
@@ -279,31 +283,31 @@ public class BowWeapon : MonoBehaviour
 
             case 2:
                 {
-                    damage += 2;
+                    pierce++;
                     cooldown -= 0.3f;
                     break;
                 }
             case 3:
                 {
-                    damage += 3;
-                    pierce++;
+                    damage += 5;
                     break;
                 }
             case 4:
                 {
-                    cooldown -= 0.3f;
+                    cooldown -= 0.4f;
                     velocity += 5;
+                    pierce++;
                     break;
                 }
             case 5:
                 {
-                    damage += 4;
+                    damage += 5;
                     break;
                 }
             case 6:
                 {
                     pierce++;
-                    damage += 4;
+                    damage += 3;
                     break;
                 }
             case 7:
@@ -316,6 +320,7 @@ public class BowWeapon : MonoBehaviour
                     damage += 5;
                     pierce++;
                     velocity += 5;
+                    cooldown -= 0.3f;
                     break;
                 }
         }

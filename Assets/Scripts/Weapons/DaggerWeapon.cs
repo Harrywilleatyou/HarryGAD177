@@ -25,7 +25,9 @@ public class DaggerWeapon : MonoBehaviour
     public bool attacksEnabled = true;
     public int damage = 5;
     public float cooldown = 1.5f;
-    public float maxSpeed = 0.45f;
+    public int baseDamage = 5;
+    public float baseCooldown = 1.5f;
+    public float maxSpeed = 0.3f;
     public float minSpeed = 2.5f;
     public int pierce = 0;
     public int velocity = 10;
@@ -33,6 +35,8 @@ public class DaggerWeapon : MonoBehaviour
     public int killGoal = 10;
     public int damageGrowth = 1;
     public int multishot = 1;
+    public bool killGoalScale = true;
+    public int sacrificePenalty = 10;
 
     [Header("Slash Position")]
     public float slashOffsetX = 0.5f;
@@ -137,6 +141,7 @@ public class DaggerWeapon : MonoBehaviour
 
 
             // Reset attackTimer to the cooldown value.
+            cooldown = baseCooldown / playerweapons.globalCooldownMult;
             attackTimer = cooldown;
 
         }
@@ -183,12 +188,15 @@ public class DaggerWeapon : MonoBehaviour
         if (killCount >= killGoal)
         {
             killCount -= killGoal;
-            killGoal += 10;
-            damage += damageGrowth;
+            if (killGoalScale == true)
+                killGoal += 10;
+            else
+                killGoal = 50;
+                damage += damageGrowth;
             if (showDebugLogs == true)
                 Debug.Log("Damage increased to " + damage);
             
-            playerHealth.MaxHPChange(-10);
+            playerHealth.MaxHPChange(-sacrificePenalty);
             
         }
     }
@@ -262,6 +270,7 @@ public class DaggerWeapon : MonoBehaviour
         // If it exists, call Initialize and give it the player's damage.
         if (slash != null)
         {
+            damage = Mathf.RoundToInt(baseDamage * playerweapons.globalDamageMult);
             slash.Initialize(damage);
         }
 
@@ -282,24 +291,25 @@ public class DaggerWeapon : MonoBehaviour
 
             case 2:
                 {
+                    sacrificePenalty -= 3;
                     cooldown -= 0.2f;
                     break;
                 }
             case 3:
                 {
-                    cooldown -= 0.1f;
-                    pierce++;
+                    multishot++;
                     break;
                 }
             case 4:
                 {
-                    damageGrowth += 1;
+                    pierce++;
                     velocity += 3;
                     break;
                 }
             case 5:
                 {
-                    multishot++;
+                    sacrificePenalty -= 4;
+                    cooldown -= 0.3f;
                     break;
                 }
             case 6:
@@ -310,6 +320,7 @@ public class DaggerWeapon : MonoBehaviour
                 }
             case 7:
                 {
+                    multishot++;
                     cooldown -= 0.25f;
                     break;
                 }
@@ -317,7 +328,8 @@ public class DaggerWeapon : MonoBehaviour
                 {
                     damageGrowth += 1;
                     pierce++;
-                    cooldown -= 0.2f;
+                    killGoalScale = false;
+                    cooldown -= 0.25f;
                     break;
                 }
         }

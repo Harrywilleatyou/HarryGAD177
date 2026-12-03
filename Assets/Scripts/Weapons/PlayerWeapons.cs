@@ -15,6 +15,9 @@ public class PlayerWeapons : MonoBehaviour
     public int madnessLevel = 0;
     public int eyeOfYogLevel = 0;
 
+    public float globalCooldownMult = 1f;
+    public float globalDamageMult = 1f;
+
     [Header("References")]
     public FistWeapon fistWeapon;
     public TomeWeapon tomeWeapon;
@@ -22,10 +25,15 @@ public class PlayerWeapons : MonoBehaviour
     public DaggerWeapon daggerWeapon;
     public AxeWeapon axeWeapon;
     public PlayerHealth playerHealth;
+    public PlayerMovement playerMovement;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (playerHealth == null)
+            playerHealth = gameObject.GetComponent<PlayerHealth>();
 
+        if (playerMovement == null)
+            playerMovement = gameObject.GetComponent<PlayerMovement>();
     }
 
     // Update is called once per frame
@@ -84,25 +92,25 @@ public class PlayerWeapons : MonoBehaviour
             case "False Marrow":
                 {
                     falseMarrowLevel++;
-                    axeWeapon.ItemAxeBoost(falseMarrowLevel);
+                    FalseMarrowScale(falseMarrowLevel);
                     break;
                 }
             case "Dragon's Feather":
                 {
                     dragonsFeatherLevel++;
-                    axeWeapon.ItemAxeBoost(dragonsFeatherLevel);
+                    DragonsFeatherScale(dragonsFeatherLevel);
                     break;
                 }
             case "Echoing Maddness":
                 {
                     madnessLevel++;
-                    axeWeapon.ItemAxeBoost(madnessLevel);
+                    EchoingMaddnessScale(madnessLevel);
                     break;
                 }
             case "Eye of Yog":
                 {
                     eyeOfYogLevel++;
-                    axeWeapon.ItemAxeBoost(eyeOfYogLevel);
+                    EyeOfYogScale(eyeOfYogLevel);
                     break;
                 }
 
@@ -172,6 +180,209 @@ public class PlayerWeapons : MonoBehaviour
                     playerHealth.maxHP += 50;
                     playerHealth.currentHP += 50;
                     playerHealth.regenAmount += 2;
+                    break;
+                }
+        }
+
+
+    }
+
+    private void DragonsFeatherScale(int level)
+    {
+        switch (level)
+        {
+            case 1:
+                {
+                    playerMovement.moveSpeed += 0.3f;
+                    break;
+                }
+
+
+            case 2:
+                {
+                    playerMovement.moveSpeed += 0.3f;
+                    playerHealth.iFrameMax += 2;
+                    break;
+                }
+            case 3:
+                {
+                    playerMovement.moveSpeed += 0.3f;
+                    break;
+                }
+            case 4:
+                {
+                    playerMovement.moveSpeed += 0.3f;
+                    playerHealth.iFrameMax += 2;
+                    break;
+                }
+            case 5:
+                {
+                    playerMovement.moveSpeed += 0.3f;
+                    break;
+                }
+            case 6:
+                {
+                    playerMovement.moveSpeed += 0.3f;
+                    playerHealth.iFrameMax += 2;
+                    break;
+                }
+            case 7:
+                {
+                    playerMovement.moveSpeed += 0.3f;
+                    break;
+                }
+            case 8:
+                {
+                    playerMovement.moveSpeed += 0.3f;
+                    playerHealth.iFrameMax += 2;
+                    break;
+                }
+        }
+    }
+
+        private void FalseMarrowScale(int level)
+    {
+        switch (level)
+        {
+            case 1:
+                {
+                    playerHealth.defense += 0.1f;
+                    break;
+                }
+
+
+            case 2:
+                {
+                    playerHealth.defense += 0.05f;
+                    break;
+                }
+            case 3:
+                {
+                    playerHealth.defense += 0.05f;
+                    break;
+                }
+            case 4:
+                {
+                    playerHealth.defense += 0.05f;
+                    break;
+                }
+            case 5:
+                {
+                    playerHealth.defense += 0.1f;
+                    break;
+                }
+            case 6:
+                {
+                    playerHealth.defense += 0.05f;
+                    break;
+                }
+            case 7:
+                {
+                    playerHealth.defense += 0.05f;
+                    break;
+                }
+            case 8:
+                {
+                    playerHealth.defense += 0.15f;
+                    break;
+                }
+        }
+    }
+
+    private void EchoingMaddnessScale(int level)
+    {
+        switch (level)
+        {
+            case 1:
+                {
+                    globalCooldownMult += 0.1f;
+                    break;
+                }
+
+
+            case 2:
+                {
+                    globalCooldownMult += 0.05f;
+                    break;
+                }
+            case 3:
+                {
+                    globalCooldownMult += 0.05f;
+                    break;
+                }
+            case 4:
+                {
+                    globalCooldownMult += 0.05f;
+                    break;
+                }
+            case 5:
+                {
+                    globalCooldownMult += 0.05f;
+                    break;
+                }
+            case 6:
+                {
+                    globalCooldownMult += 0.05f;
+                    break;
+                }
+            case 7:
+                {
+                    globalCooldownMult += 0.05f;
+                    break;
+                }
+            case 8:
+                {
+                    globalCooldownMult += 0.1f;
+                    break;
+                }
+        }
+
+
+    }
+    private void EyeOfYogScale(int level)
+    {
+        switch (level)
+        {
+            case 1:
+                {
+                    globalDamageMult += 0.1f;
+                    break;
+                }
+
+
+            case 2:
+                {
+                    globalDamageMult += 0.05f;
+                    break;
+                }
+            case 3:
+                {
+                    globalDamageMult += 0.05f;
+                    break;
+                }
+            case 4:
+                {
+                    globalDamageMult += 0.05f;
+                    break;
+                }
+            case 5:
+                {
+                    globalDamageMult += 0.05f;
+                    break;
+                }
+            case 6:
+                {
+                    globalDamageMult += 0.05f;
+                    break;
+                }
+            case 7:
+                {
+                    globalDamageMult += 0.05f;
+                    break;
+                }
+            case 8:
+                {
+                    globalDamageMult += 0.1f;
                     break;
                 }
         }
