@@ -46,13 +46,15 @@ public class AxeProjectile : MonoBehaviour
         damage = axeWeapon.damage;
         transform.SetParent(null);
         facingRight = axeWeapon.facingRight;
+        
+        if (axeWeapon.facingRight == true)
+            axeRotation *= -1;
 
         sideVelocity = Random.Range(1f, 4f);
         
         spriteTransform = transform.GetChild(0);
 
-        if (axeWeapon.facingRight == true)
-            axeRotation *= -1;
+        
     }
 
     public void Initialize(int damageAmount)
@@ -71,6 +73,7 @@ public class AxeProjectile : MonoBehaviour
 
     private void AxeMove()
     {
+        
         if (Time.timeScale != 0f)
         {
             if (facingRight == true)

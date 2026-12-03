@@ -208821,7 +208821,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e4090c82361f5a4f87f8b866cbfdeca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  levelMenu: {fileID: 0}
+  levelMenu: {fileID: 1428385756}
   xpChecker: {fileID: 8705445035162130204, guid: 3eaf498fe2e61ad4a8e20fd887a23dc9, type: 3}
   option1: 
   option2: 
@@ -209189,7 +209189,7 @@ MonoBehaviour:
   bowWeaponLevel: 0
   tomeWeaponLevel: 0
   daggerWeaponLevel: 0
-  axeWeaponLevel: 0
+  axeWeaponLevel: 1
   negativeHeartLevel: 0
   falseMarrowLevel: 0
   dragonsFeatherLevel: 0
@@ -209438,12 +209438,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axePrefab: {fileID: 6847086786454488433, guid: 4c17dd182452ffe41a922a680b2c31e9, type: 3}
   playerSpriteRenderer: {fileID: 0}
-  playerweapons: {fileID: 0}
+  playerweapons: {fileID: 1389536083}
   animator: {fileID: 0}
   useAttackAnimation: 1
   attackTriggerName: Attack
   facingRight: 1
-  faceLeftByDefault: 0
+  faceRightByDefault: 1
   attacksEnabled: 1
   damage: 7
   cooldown: 2.3
@@ -209456,7 +209456,7 @@ MonoBehaviour:
   multishot: 1
   slashOffsetX: 0
   slashOffsetY: 0
-  flipSlashWhenFacingLeft: 1
+  flipSlashWhenFacingRight: 1
   showDebugLogs: 0
   attackTimer: 0
 --- !u!1 &1417866982 stripped

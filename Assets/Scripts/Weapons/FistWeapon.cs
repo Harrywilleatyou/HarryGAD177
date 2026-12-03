@@ -192,7 +192,7 @@ public class FistWeapon : MonoBehaviour
             // Reset attackTimer to the cooldown value.
             cooldown = baseCooldown / playerweapons.globalCooldownMult;
             attackTimer = cooldown;
-            Debug.Log(cooldown);
+            
 
         }
     }
@@ -294,7 +294,7 @@ public class FistWeapon : MonoBehaviour
         if (slash != null)
         {
             damage = Mathf.RoundToInt(baseDamage * playerweapons.globalDamageMult);
-            Debug.Log(damage);
+            
             slash.Initialize(damage);
         }
 

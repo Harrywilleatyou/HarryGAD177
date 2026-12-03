@@ -15,7 +15,7 @@ public class AxeWeapon : MonoBehaviour
 
     [Header("Facing")]
     public bool facingRight = true;
-    public bool faceLeftByDefault = false;
+    public bool faceRightByDefault = true;
 
     [Header("Attack Settings")]
     public bool attacksEnabled = true;
@@ -35,7 +35,7 @@ public class AxeWeapon : MonoBehaviour
     public float slashOffsetY = 0f;
 
     [Header("Slash Visual")]
-    public bool flipSlashWhenFacingLeft = true;
+    public bool flipSlashWhenFacingRight = true;
 
     [Header("Debug")]
     public bool showDebugLogs = false;
@@ -91,9 +91,9 @@ public class AxeWeapon : MonoBehaviour
         {
             return;
         }
-
+        
         // Check whether the player's sprite faces right by default.
-        if (faceLeftByDefault == true)
+        if (faceRightByDefault == true)
         {
             // TODO: Set facingRight based on whether the SpriteRenderer is flipped
             if (playerSpriteRenderer.flipX == false)
@@ -208,7 +208,7 @@ public class AxeWeapon : MonoBehaviour
         axeObj.transform.localPosition = localSpawnPosition;
         axeObj.transform.localRotation = Quaternion.identity;
 
-        if (flipSlashWhenFacingLeft == true)
+        if (flipSlashWhenFacingRight == true)
         {
             // TODO: Get the SpriteRenderer from the slash object.
 

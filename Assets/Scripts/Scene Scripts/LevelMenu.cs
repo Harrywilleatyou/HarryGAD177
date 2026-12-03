@@ -54,6 +54,7 @@ public class LevelMenu : MonoBehaviour
     public GameObject ui;
     public AudioSource uiAudio;
     public AudioClip buttonSound;
+    private bool optionsShown = false;
 
     [SerializeField] private List<string> weapons = new List<string>();
 
@@ -65,17 +66,22 @@ public class LevelMenu : MonoBehaviour
             uiAudio = ui.GetComponent<AudioSource>();
 
         }
+        RegenerateChoices();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (optionsShown == false)
+        {
+            RegenerateChoices();
+            optionsShown = true;
+        }
     }
 
     private void OnEnable()
     {
-        
+
         
     }
 
@@ -99,16 +105,26 @@ public class LevelMenu : MonoBehaviour
     {
         RerollText();
         weapons.Clear();
-        weapons.Add("Fists");
-        weapons.Add("Bow and Arrow");
-        weapons.Add("Unholy Tome");
-        weapons.Add("Sacrifical Dagger");
-        weapons.Add("Throwing Axe");
-        weapons.Add("Negative Heart");
-        weapons.Add("False Marrow");
-        weapons.Add("Dragon's Feather");
-        weapons.Add("Echoing Maddness");
-        weapons.Add("Eye of Yog");
+        if (playerWeapons.fistWeaponLevel < 8)
+            weapons.Add("Fists");
+        if (playerWeapons.bowWeaponLevel < 8)
+            weapons.Add("Bow and Arrow");
+        if (playerWeapons.tomeWeaponLevel < 8)
+            weapons.Add("Unholy Tome");
+        if (playerWeapons.daggerWeaponLevel < 8)
+            weapons.Add("Sacrifical Dagger");
+        if (playerWeapons.axeWeaponLevel < 8)
+            weapons.Add("Throwing Axe");
+        if (playerWeapons.negativeHeartLevel < 8)
+            weapons.Add("Negative Heart");
+        if (playerWeapons.falseMarrowLevel < 8)
+            weapons.Add("False Marrow");
+        if (playerWeapons.dragonsFeatherLevel < 8)
+            weapons.Add("Dragon's Feather");
+        if (playerWeapons.madnessLevel < 8)
+            weapons.Add("Echoing Maddness");
+        if (playerWeapons.eyeOfYogLevel < 8)
+            weapons.Add("Eye of Yog");
 
         buttonText1 = GetObtainedItems();
         buttonText2 = GetObtainedItems();
@@ -206,7 +222,7 @@ public class LevelMenu : MonoBehaviour
 
     public string GetObtainedItems()
     {
-        int tempRandom = Random.Range(0, weapons.Count+1);
+        int tempRandom = Random.Range(0, weapons.Count);
         string result = weapons[tempRandom];
         weapons.Remove(weapons[tempRandom]);
         return result;
