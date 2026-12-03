@@ -306,6 +306,7 @@ public class EnemyHealth : MonoBehaviour
             onDie.Invoke();
         }
         spawner.spawnedEnemies.Remove(gameObject);
+        spawner.enemyCount--;
         // Remove the enemy from the game.
         Destroy(gameObject);
     }

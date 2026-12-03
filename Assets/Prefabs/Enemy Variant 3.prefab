@@ -208,6 +208,8 @@ MonoBehaviour:
   isMovingParameter: isMoving
   spriteRenderer: {fileID: 0}
   faceRightByDefault: 1
+  moveDirection: {x: 0, y: 0}
+  showDebugLogs: 0
 --- !u!114 &6373628443104768901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223,6 +225,7 @@ MonoBehaviour:
   maxHP: 100
   currentHP: 0
   timer: {fileID: 0}
+  enemyAudioPlayer: {fileID: 0}
   healthScale: 1
   xpReward: 50
   xpScale: 1
@@ -266,7 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2335885e2aa70cf4a8fd3e4a9b6e47be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDamageOnTouch
-  contactDamage: 5
+  contactDamage: 7
   applyKnockback: 0
   knockbackDistance: 0.5
   audioSource: {fileID: 14080629344158745}

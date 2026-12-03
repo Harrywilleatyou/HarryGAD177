@@ -27,6 +27,7 @@ public class EnemySpawner : MonoBehaviour
     public int enemy1Chance = 0;
     public int enemy2Chance = 0;
     public int enemy3Chance = 0;
+    public int enemyCount = 0;
 
 
     [Header("Animation")]
@@ -264,7 +265,11 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy()
     {
-
+        if (enemyCount > 50)
+        {
+            
+            return;
+        }
         int enemySpawned = Random.Range(0, 100);
 
         if (enemySpawned <= enemy0Chance)
@@ -360,6 +365,7 @@ public class EnemySpawner : MonoBehaviour
 
             // TODO: Add enemyObject to the spawnedEnemies collection.
             spawnedEnemies.Add(enemyObject);
+            enemyCount++;
 
 
 

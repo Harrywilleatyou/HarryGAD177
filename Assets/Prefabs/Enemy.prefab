@@ -207,6 +207,8 @@ MonoBehaviour:
   isMovingParameter: isMoving
   spriteRenderer: {fileID: 0}
   faceRightByDefault: 1
+  moveDirection: {x: 0, y: 0}
+  showDebugLogs: 0
 --- !u!114 &7028387964393524517
 MonoBehaviour:
   m_ObjectHideFlags: 0

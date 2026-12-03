@@ -27,7 +27,7 @@ public class EnemyChase : MonoBehaviour
     private Rigidbody2D rb;
     public Vector2 moveDirection;
 
-    public bool showDebugLogs = true;
+    public bool showDebugLogs = false;
 
     private void Awake()
     {
@@ -93,7 +93,7 @@ public class EnemyChase : MonoBehaviour
         rb.linearVelocity = moveDirection * moveSpeed;
 
         // TODO: Call the function that updates the animation.
-
+        UpdateAnimation();
          
 
         // TODO: Call the function that updates the sprite direction.
@@ -101,7 +101,21 @@ public class EnemyChase : MonoBehaviour
 
     }
 
-    
+    private void UpdateAnimation()
+    {
+        if (animator == null)
+            return;
+
+        if (rb.linearVelocity.x !=0 || rb.linearVelocity.y !=0)
+        {
+            animator.SetBool("isMoving", true);
+
+        }
+        else
+        {
+            animator.SetBool("isMoving", false);
+        }
+    }
 
     private void UpdateSpriteFlip()
     {
