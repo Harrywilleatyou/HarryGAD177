@@ -883,8 +883,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
+  m_Type: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -1020,8 +1020,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 60}
+  m_SizeDelta: {x: 0, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &532916998
 MonoBehaviour:
@@ -208631,7 +208631,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 31, y: 20}
+  m_AnchoredPosition: {x: 31, y: 40}
   m_SizeDelta: {x: 60, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1132998768
@@ -208842,6 +208842,19 @@ MonoBehaviour:
   buttonTMP1: {fileID: 532916998}
   buttonTMP2: {fileID: 1233745430}
   buttonTMP3: {fileID: 1668342067}
+  button1: {fileID: 1196860682}
+  button2: {fileID: 2078188585}
+  button3: {fileID: 466120870}
+  fistSprite: {fileID: 4796051815967666491, guid: ef2a5df6e8f2d8445a3e60d5de9479bf, type: 3}
+  bowSprite: {fileID: 1473726399937362638, guid: 202c7c055785af14e8ba59027d898903, type: 3}
+  tomeSprite: {fileID: -87327243795312695, guid: 8c388807d5aeb994e8dd6db2b72c9a69, type: 3}
+  axeSprite: {fileID: -1151240032374730710, guid: d68ddf4b5596b914b966ce17cfb08c6b, type: 3}
+  daggerSprite: {fileID: -5952121133775254086, guid: fd14f03e3ebb01b449e1264c335288d2, type: 3}
+  heartSprite: {fileID: -205270267638800340, guid: 382212b004476ff438c303c6fae558bd, type: 3}
+  boneSprite: {fileID: 4056058344551517612, guid: 37c6b82bf054dd1439da8df2b6c01ae4, type: 3}
+  featherSprite: {fileID: 6124318251691701235, guid: b0723da31fbf51940bd0a0802b882eb3, type: 3}
+  brainSprite: {fileID: 2357163289776977125, guid: 9cf4ab9825ae76e4c93a67a32d4d62d5, type: 3}
+  eyeSprite: {fileID: -112968808170193824, guid: c1fcd68e1dde6ce46870545800c7a48c, type: 3}
   rerollAmountTMP: {fileID: 555508399}
   ui: {fileID: 0}
   uiAudio: {fileID: 0}
@@ -208962,9 +208975,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
+  m_Sprite: {fileID: -5952121133775254086, guid: fd14f03e3ebb01b449e1264c335288d2, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -209014,8 +209027,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 60}
+  m_SizeDelta: {x: 0, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1233745430
 MonoBehaviour:
@@ -209151,7 +209164,7 @@ MonoBehaviour:
   damage: 5
   baseDamage: 5
   cooldown: 0.6
-  baseCooldown: 0.9
+  baseCooldown: 0.7
   maxSpeed: 0.225
   minSpeed: 1.5
   fistScale: 1
@@ -210007,8 +210020,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 60}
+  m_SizeDelta: {x: 0, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1668342067
 MonoBehaviour:
@@ -210917,8 +210930,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 25}
-  m_SizeDelta: {x: -0.0000009536743, y: -50}
+  m_AnchoredPosition: {x: 0, y: 40}
+  m_SizeDelta: {x: 0, y: -80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2044708142
 MonoBehaviour:
@@ -211308,8 +211321,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
+  m_Type: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

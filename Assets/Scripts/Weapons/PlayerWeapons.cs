@@ -26,6 +26,8 @@ public class PlayerWeapons : MonoBehaviour
     public AxeWeapon axeWeapon;
     public PlayerHealth playerHealth;
     public PlayerMovement playerMovement;
+
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,7 +48,7 @@ public class PlayerWeapons : MonoBehaviour
         Debug.Log("samta");
     }
 
-
+    
     public void ItemLevelUp(string option)
     {
         switch (option)

@@ -27,7 +27,7 @@ public class FistWeapon : MonoBehaviour
     public int damage = 5;
     public int baseDamage = 5;
     public float cooldown = 0.9f;
-    public float baseCooldown = 0.9f;
+    public float baseCooldown = 0.7f;
     public float maxSpeed = 0.225f;
     public float minSpeed = 1.5f;
     public float fistScale = 1f;
@@ -145,7 +145,7 @@ public class FistWeapon : MonoBehaviour
                 }
             case 5:
                 {
-                    cooldown -= 0.15f;
+                    cooldown -= 0.1f;
                     break;
                 }
             case 6:
