@@ -1,3 +1,4 @@
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -27,7 +28,22 @@ public class PlayerWeapons : MonoBehaviour
     public PlayerHealth playerHealth;
     public PlayerMovement playerMovement;
 
-    
+    public TextMeshProUGUI fistLevelText;
+    public TextMeshProUGUI bowLevelText;
+    public TextMeshProUGUI tomeLevelText;
+    public TextMeshProUGUI axeLevelText;
+    public TextMeshProUGUI daggerLevelText;
+    public TextMeshProUGUI heartLevelText;
+    public TextMeshProUGUI boneLevelText;
+    public TextMeshProUGUI featherLevelText;
+    public TextMeshProUGUI brainLevelText;
+    public TextMeshProUGUI eyeLevelText;
+
+
+
+
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -57,6 +73,7 @@ public class PlayerWeapons : MonoBehaviour
                 {
                     fistWeaponLevel++;
                     fistWeapon.ItemFistBoost(fistWeaponLevel);
+                    fistLevelText.text += "I";
                     break;
                 }
 
@@ -64,6 +81,7 @@ public class PlayerWeapons : MonoBehaviour
                 {
                     bowWeaponLevel++;
                     bowWeapon.ItemBowBoost(bowWeaponLevel);
+                    bowLevelText.text += "I";
                     break;
                 }
 
@@ -71,48 +89,56 @@ public class PlayerWeapons : MonoBehaviour
                 {
                     tomeWeaponLevel++;
                     tomeWeapon.ItemTomeBoost(tomeWeaponLevel);
+                    tomeLevelText.text += "I";
                     break;
                 }
             case "Sacrifical Dagger":
                 {
                     daggerWeaponLevel++;
                     daggerWeapon.ItemDaggerBoost(daggerWeaponLevel);
+                    daggerLevelText.text += "I";
                     break;
                 }
             case "Throwing Axe":
                 {
                     axeWeaponLevel++;
                     axeWeapon.ItemAxeBoost(axeWeaponLevel);
+                    axeLevelText.text += "I";
                     break;
                 }
             case "Negative Heart":
                 {
                     negativeHeartLevel++;
                     NegativeHeartScale(negativeHeartLevel);
+                    heartLevelText.text += "I";
                     break;
                 }
             case "False Marrow":
                 {
                     falseMarrowLevel++;
                     FalseMarrowScale(falseMarrowLevel);
+                    boneLevelText.text += "I";
                     break;
                 }
             case "Dragon's Feather":
                 {
                     dragonsFeatherLevel++;
                     DragonsFeatherScale(dragonsFeatherLevel);
+                    featherLevelText.text += "I";
                     break;
                 }
             case "Echoing Maddness":
                 {
                     madnessLevel++;
                     EchoingMaddnessScale(madnessLevel);
+                    brainLevelText.text += "I";
                     break;
                 }
             case "Eye of Yog":
                 {
                     eyeOfYogLevel++;
                     EyeOfYogScale(eyeOfYogLevel);
+                    eyeLevelText.text += "I";
                     break;
                 }
 

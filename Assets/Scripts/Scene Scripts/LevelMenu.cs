@@ -125,6 +125,7 @@ public class LevelMenu : MonoBehaviour
             weapons.Add("Echoing Maddness");
         if (playerWeapons.eyeOfYogLevel < 8)
             weapons.Add("Eye of Yog");
+        Debug.Log(weapons.Count);
 
         buttonText1 = GetObtainedItems();
         buttonText2 = GetObtainedItems();
@@ -223,6 +224,7 @@ public class LevelMenu : MonoBehaviour
     public string GetObtainedItems()
     {
         int tempRandom = Random.Range(0, weapons.Count);
+        Debug.Log(tempRandom);
         string result = weapons[tempRandom];
         weapons.Remove(weapons[tempRandom]);
         return result;
