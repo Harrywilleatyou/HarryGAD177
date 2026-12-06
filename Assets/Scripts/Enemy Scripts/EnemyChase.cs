@@ -1,7 +1,6 @@
-using Unity.VisualScripting;
-using UnityEditor.Tilemaps;
+
 using UnityEngine;
-using UnityEngine.EventSystems;
+
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyChase : MonoBehaviour
@@ -14,7 +13,12 @@ public class EnemyChase : MonoBehaviour
     [Header("Target")]
     public Transform target;
 
-    private Rigidbody2D playerbody; 
+    private Rigidbody2D playerbody;
+    public float despawnRange = 10f;
+    public float despawnTimer = 5f;
+    private float sqrDespawnRange;
+
+    public EnemySpawner spawner;
 
     [Header("Animation")]
     public Animator animator;
@@ -54,6 +58,11 @@ public class EnemyChase : MonoBehaviour
 
     private void Start()
     {
+
+        if (spawner == null)
+        {
+            spawner = GameObject.FindAnyObjectByType<EnemySpawner>();
+        }
         // Check if a target has not been assigned.
         if (target == null)
         {
@@ -68,6 +77,7 @@ public class EnemyChase : MonoBehaviour
             }
             playerbody = playerObject.GetComponent<Rigidbody2D>();
         }
+        sqrDespawnRange = despawnRange * despawnRange;
     }
 
     private void FixedUpdate()
@@ -83,8 +93,20 @@ public class EnemyChase : MonoBehaviour
 
         // TODO: Calculate the direction from the enemy to the target.
         // Normalise the direction and store it in moveDirection.
-       
-        
+
+        Vector2 offset = (Vector2)transform.position - playerbody.position;
+
+        if (offset.sqrMagnitude > sqrDespawnRange)
+        {
+            if (despawnTimer <= 0)
+            {
+                spawner.spawnedEnemies.Remove(gameObject);
+                spawner.enemyCount--;
+                Destroy(gameObject);
+            }
+
+            despawnTimer -= Time.deltaTime;
+        }
 
         moveDirection = (playerbody.position - (Vector2)transform.position).normalized;
 

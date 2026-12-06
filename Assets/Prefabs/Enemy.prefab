@@ -203,6 +203,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChase
   moveSpeed: 1
   target: {fileID: 0}
+  despawnRange: 20
+  despawnTimer: 5
+  spawner: {fileID: 0}
   animator: {fileID: 0}
   isMovingParameter: isMoving
   spriteRenderer: {fileID: 0}
@@ -250,8 +253,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   spawner: {fileID: 0}
-  lifeTime: 0
-  lifeTimeMax: 40
   enableDebugKeys: 0
   showDebugLogs: 0
   debugDamageKey: 35

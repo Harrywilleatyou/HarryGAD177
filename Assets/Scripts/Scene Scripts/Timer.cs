@@ -56,11 +56,23 @@ public class Timer : MonoBehaviour
             enemySpawner.spawnRateMult = 1.5f;
             SpawnWave2();
         }
-        else if (timePassed > 360)
+        else if (timePassed > 360 && timePassed < 480)
         {
             SpawnWave0();
             enemySpawner.spawnAmount = 7;
             enemySpawner.spawnRateMult = 2f;
+        }
+        else if (timePassed > 480 && timePassed < 600)
+        {
+            SpawnWave3();
+            enemySpawner.spawnAmount = 5;
+            enemySpawner.spawnRateMult = 2.5f;
+        }
+        else if (timePassed > 600)
+        {
+            SpawnWave3();
+            enemySpawner.spawnAmount = 1;
+            enemySpawner.spawnRateMult = 5f;
         }
 
     }
@@ -82,7 +94,7 @@ public class Timer : MonoBehaviour
             cooldownTimer = difficultyCooldown;
             scaleMult += 0.1f;
             xpMult += 0.2f;
-            enemySpawner.spawnRateMult += 0.1f;
+            
             
         }
         
@@ -138,5 +150,19 @@ public class Timer : MonoBehaviour
         enemySpawner.enemy1Chance = 0;
         enemySpawner.enemy2Chance = 100;
         enemySpawner.enemy3Chance = 0;
+    }
+    private void SpawnWave3()
+    {
+        enemySpawner.enemy0Chance = 40;
+        enemySpawner.enemy1Chance = 40;
+        enemySpawner.enemy2Chance = 20;
+        enemySpawner.enemy3Chance = 0;
+    }
+    private void SpawnWave4()
+    {
+        enemySpawner.enemy0Chance = 0;
+        enemySpawner.enemy1Chance = 35;
+        enemySpawner.enemy2Chance = 60;
+        enemySpawner.enemy3Chance = 5;
     }
 }

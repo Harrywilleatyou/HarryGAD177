@@ -209688,7 +209688,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 9b96211068a8fa34aae76d9894d2caef, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.479
+  m_Volume: 0.361
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -212879,7 +212879,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5647985133145020278, guid: 396ac43de0200d348bb8cdf7588ffc52, type: 3}
       propertyPath: m_Volume
-      value: 0.165
+      value: 0.223
       objectReference: {fileID: 0}
     - target: {fileID: 5647985133145020278, guid: 396ac43de0200d348bb8cdf7588ffc52, type: 3}
       propertyPath: m_Resource

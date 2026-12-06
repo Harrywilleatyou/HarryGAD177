@@ -54,8 +54,7 @@ public class EnemyHealth : MonoBehaviour
     public UnityEvent onDie;
     public EnemySpawner spawner;
 
-    public float lifeTime = 0f;
-    public float lifeTimeMax = 60f;
+
 
     [Header("Debug")]
     public bool enableDebugKeys = false;
@@ -92,7 +91,7 @@ public class EnemyHealth : MonoBehaviour
         {
             audioSource = enemyAudioPlayer.GetComponent<AudioSource>();
         }
-        
+
         // TODO: Check if playerExperience is null.
         // If it is, find the PlayerExperience component in the scene.
 
@@ -104,7 +103,7 @@ public class EnemyHealth : MonoBehaviour
         // TODO: Check if playerMoney is null.
         // If it is, find the PlayerMoney component in the scene.
 
-        if (playerMoney  == null)
+        if (playerMoney == null)
         {
             playerMoney = gameObject.GetComponent<PlayerMoney>();
         }
@@ -133,8 +132,7 @@ public class EnemyHealth : MonoBehaviour
         HealthScale();
         XpScale();
         currentHP = maxHP;
-        float lifeBoost = Random.Range(0f, 10f);
-        lifeTimeMax += lifeBoost;
+        
 
         if (showDebugLogs == true)
         {
@@ -145,7 +143,7 @@ public class EnemyHealth : MonoBehaviour
     private void Update()
     {
         HandleDebugInput();
-        HandleLifetime();
+        
     }
 
     private void HandleDebugInput()
@@ -168,7 +166,7 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
-        
+
 
         if (isDead == true)
         {
@@ -235,7 +233,7 @@ public class EnemyHealth : MonoBehaviour
             return;
         }
         audioSource.PlayOneShot(hitSound, 2f);
-        
+
     }
 
     private IEnumerator FlashOnHit()
@@ -248,7 +246,7 @@ public class EnemyHealth : MonoBehaviour
         }
 
         // TODO: Change the SpriteRenderer's colour to the hit flash colour.
-        
+
 
         spriteRenderer.color = hitFlashColor;
 
@@ -281,14 +279,14 @@ public class EnemyHealth : MonoBehaviour
 
         // TODO: Set isDead to true.
 
-        
+
 
         // TODO: If debug logs are enabled,
         // print that the enemy has died.
 
         if (showDebugLogs == true)
         {
-            Debug.Log("Enemy is commit die"); 
+            Debug.Log("Enemy is commit die");
         }
 
         // TODO: Call the function that awards the player's rewards.
@@ -301,7 +299,7 @@ public class EnemyHealth : MonoBehaviour
 
         // TODO: Call the function that plays the death sound.
 
-       
+
 
         isDead = true;
 
@@ -330,8 +328,8 @@ public class EnemyHealth : MonoBehaviour
                 expObject.GetComponent<ExperienceDrop>().expValue = xpReward;
             }
         }
-        
-        
+
+
 
         // TODO: Check that playerMoney is not null.
         // If it exists, call AddMoney and give it moneyReward.
@@ -398,7 +396,7 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-   
+
 
     public void HealthScale()
     {
@@ -413,7 +411,7 @@ public class EnemyHealth : MonoBehaviour
 
     public void XpScale()
     {
-        
+
         xpReward = Mathf.CeilToInt(xpReward * timer.xpMult);
         if (showScaleDebugLogs == true)
             if (showScaleDebugLogs == true)
@@ -422,17 +420,4 @@ public class EnemyHealth : MonoBehaviour
             }
     }
 
-    public void HandleLifetime()
-    {
-        if (lifeTime >= lifeTimeMax)
-        {
-            spawner.spawnedEnemies.Remove(gameObject);
-            spawner.enemyCount--;
-            Destroy(gameObject);
-        }
-
-        lifeTime += Time.deltaTime;
-
-        
-    }
 }
