@@ -54,6 +54,9 @@ public class EnemyHealth : MonoBehaviour
     public UnityEvent onDie;
     public EnemySpawner spawner;
 
+    public float lifeTime = 0f;
+    public float lifeTimeMax = 60f;
+
     [Header("Debug")]
     public bool enableDebugKeys = false;
     public bool showDebugLogs = false;
@@ -130,6 +133,8 @@ public class EnemyHealth : MonoBehaviour
         HealthScale();
         XpScale();
         currentHP = maxHP;
+        float lifeBoost = Random.Range(0f, 10f);
+        lifeTimeMax += lifeBoost;
 
         if (showDebugLogs == true)
         {
@@ -140,6 +145,7 @@ public class EnemyHealth : MonoBehaviour
     private void Update()
     {
         HandleDebugInput();
+        HandleLifetime();
     }
 
     private void HandleDebugInput()
@@ -414,5 +420,19 @@ public class EnemyHealth : MonoBehaviour
             {
                 Debug.Log("Experience Drop set to " + xpReward);
             }
+    }
+
+    public void HandleLifetime()
+    {
+        if (lifeTime >= lifeTimeMax)
+        {
+            spawner.spawnedEnemies.Remove(gameObject);
+            spawner.enemyCount--;
+            Destroy(gameObject);
+        }
+
+        lifeTime += Time.deltaTime;
+
+        
     }
 }

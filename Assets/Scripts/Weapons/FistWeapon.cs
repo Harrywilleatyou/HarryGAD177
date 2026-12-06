@@ -24,7 +24,7 @@ public class FistWeapon : MonoBehaviour
 
     [Header("Attack Settings")]
     public bool attacksEnabled = true;
-    public int damage = 5;
+    public int damage = 7;
     public int baseDamage = 5;
     public float cooldown = 0.9f;
     public float baseCooldown = 0.7f;

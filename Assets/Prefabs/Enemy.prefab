@@ -250,6 +250,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   spawner: {fileID: 0}
+  lifeTime: 0
+  lifeTimeMax: 40
   enableDebugKeys: 0
   showDebugLogs: 0
   debugDamageKey: 35

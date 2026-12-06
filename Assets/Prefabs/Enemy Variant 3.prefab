@@ -202,12 +202,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96c1a0b3772b27a4c9d9b2525f387f5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChase
-  moveSpeed: 1
+  moveSpeed: 2
   target: {fileID: 0}
   animator: {fileID: 0}
   isMovingParameter: isMoving
   spriteRenderer: {fileID: 0}
-  faceRightByDefault: 1
+  faceRightByDefault: 0
   moveDirection: {x: 0, y: 0}
   showDebugLogs: 0
 --- !u!114 &6373628443104768901
@@ -251,6 +251,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   spawner: {fileID: 0}
+  lifeTime: 0
+  lifeTimeMax: 180
   enableDebugKeys: 0
   showDebugLogs: 0
   debugDamageKey: 35

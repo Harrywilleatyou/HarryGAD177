@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1382355918685280040, guid: 8ff923f66ffef6a48a59aea7c62edb6c, type: 3}
       propertyPath: moveSpeed
-      value: 1.5
+      value: 1.6
       objectReference: {fileID: 0}
     - target: {fileID: -745724542126164848, guid: 8ff923f66ffef6a48a59aea7c62edb6c, type: 3}
       propertyPath: m_Resource

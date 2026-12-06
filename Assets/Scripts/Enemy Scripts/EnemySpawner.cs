@@ -29,6 +29,8 @@ public class EnemySpawner : MonoBehaviour
     public int enemy3Chance = 0;
     public int enemyCount = 0;
 
+    public int spawnLimit = 100;
+
 
     [Header("Animation")]
     public Animator animator;
@@ -265,7 +267,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy()
     {
-        if (enemyCount > 50)
+        if (enemyCount > spawnLimit)
         {
             
             return;

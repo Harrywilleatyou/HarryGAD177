@@ -10,7 +10,7 @@ public class Timer : MonoBehaviour
     private float difficultyCooldown = 60f;
     private float cooldownTimer = 0f;
     private float eliteTimer = 0f;
-    private float eliteCooldown = 60f;
+    private float eliteCooldown = 120f;
 
     [Header("Enemy")]
     public EnemySpawner enemySpawner;
@@ -45,7 +45,7 @@ public class Timer : MonoBehaviour
         int seconds = Mathf.FloorToInt(timePassed % 60);
         timeText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
 
-        if (timePassed > 30 && timePassed < 240)
+        if (timePassed > 60 && timePassed < 240)
         {
             SpawnWave1();
             enemySpawner.spawnRateMult = 2f;
@@ -78,9 +78,10 @@ public class Timer : MonoBehaviour
 
         if (cooldownTimer <= 0)
         {
+            difficultyCooldown = 30f;
             cooldownTimer = difficultyCooldown;
-            scaleMult += 0.3f;
-            xpMult += 0.5f;
+            scaleMult += 0.1f;
+            xpMult += 0.2f;
             enemySpawner.spawnRateMult += 0.1f;
             
         }
