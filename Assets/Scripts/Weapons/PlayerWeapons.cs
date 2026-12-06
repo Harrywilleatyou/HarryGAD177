@@ -73,7 +73,7 @@ public class PlayerWeapons : MonoBehaviour
                 {
                     fistWeaponLevel++;
                     fistWeapon.ItemFistBoost(fistWeaponLevel);
-                    fistLevelText.text += "I";
+                    fistLevelText.text = (fistWeaponLevel + "/8");
                     break;
                 }
 
@@ -81,7 +81,7 @@ public class PlayerWeapons : MonoBehaviour
                 {
                     bowWeaponLevel++;
                     bowWeapon.ItemBowBoost(bowWeaponLevel);
-                    bowLevelText.text += "I";
+                    bowLevelText.text = (bowWeaponLevel + "/8");
                     break;
                 }
 
@@ -89,56 +89,56 @@ public class PlayerWeapons : MonoBehaviour
                 {
                     tomeWeaponLevel++;
                     tomeWeapon.ItemTomeBoost(tomeWeaponLevel);
-                    tomeLevelText.text += "I";
+                    tomeLevelText.text = (tomeWeaponLevel + "/8");
                     break;
                 }
             case "Sacrifical Dagger":
                 {
                     daggerWeaponLevel++;
                     daggerWeapon.ItemDaggerBoost(daggerWeaponLevel);
-                    daggerLevelText.text += "I";
+                    daggerLevelText.text = (daggerWeaponLevel + "/8");
                     break;
                 }
             case "Throwing Axe":
                 {
                     axeWeaponLevel++;
                     axeWeapon.ItemAxeBoost(axeWeaponLevel);
-                    axeLevelText.text += "I";
+                    axeLevelText.text = (axeWeaponLevel + "/8");
                     break;
                 }
             case "Negative Heart":
                 {
                     negativeHeartLevel++;
                     NegativeHeartScale(negativeHeartLevel);
-                    heartLevelText.text += "I";
+                    heartLevelText.text = (negativeHeartLevel + "/4");
                     break;
                 }
             case "False Marrow":
                 {
                     falseMarrowLevel++;
                     FalseMarrowScale(falseMarrowLevel);
-                    boneLevelText.text += "I";
+                    boneLevelText.text = (falseMarrowLevel + "/4");
                     break;
                 }
             case "Dragon's Feather":
                 {
                     dragonsFeatherLevel++;
                     DragonsFeatherScale(dragonsFeatherLevel);
-                    featherLevelText.text += "I";
+                    featherLevelText.text = (dragonsFeatherLevel + "/4");
                     break;
                 }
             case "Echoing Maddness":
                 {
                     madnessLevel++;
                     EchoingMaddnessScale(madnessLevel);
-                    brainLevelText.text += "I";
+                    brainLevelText.text = (madnessLevel + "/4");
                     break;
                 }
             case "Eye of Yog":
                 {
                     eyeOfYogLevel++;
                     EyeOfYogScale(eyeOfYogLevel);
-                    eyeLevelText.text += "I";
+                    eyeLevelText.text = (eyeOfYogLevel + "/4");
                     break;
                 }
 
@@ -154,8 +154,8 @@ public class PlayerWeapons : MonoBehaviour
         {
             case 1:
                 {
-                    playerHealth.maxHP += 25;
-                    playerHealth.currentHP += 25;
+                    playerHealth.maxHP += 50;
+                    playerHealth.currentHP += 50;
                     playerHealth.regenAmount++;
                     break;
                 }
@@ -163,53 +163,27 @@ public class PlayerWeapons : MonoBehaviour
 
             case 2:
                 {
-                    playerHealth.maxHP += 25;
-                    playerHealth.currentHP += 25;
+                    playerHealth.maxHP += 50;
+                    playerHealth.currentHP += 50;
                     playerHealth.regenAmount++;
                     break;
                 }
             case 3:
                 {
-                    playerHealth.maxHP += 25;
-                    playerHealth.currentHP += 25;
+                    playerHealth.maxHP += 50;
+                    playerHealth.currentHP += 50;
                     playerHealth.regenAmount++;
                     break;
                 }
             case 4:
                 {
-                    playerHealth.maxHP += 25;
-                    playerHealth.currentHP += 25;
-                    playerHealth.regenAmount++;
-                    break;
-                }
-            case 5:
-                {
                     playerHealth.maxHP += 50;
                     playerHealth.currentHP += 50;
                     playerHealth.regenAmount++;
                     break;
                 }
-            case 6:
-                {
-                    playerHealth.maxHP += 25;
-                    playerHealth.currentHP += 25;
-                    playerHealth.regenAmount++;
-                    break;
-                }
-            case 7:
-                {
-                    playerHealth.maxHP += 25;
-                    playerHealth.currentHP += 25;
-                    playerHealth.regenAmount++;
-                    break;
-                }
-            case 8:
-                {
-                    playerHealth.maxHP += 50;
-                    playerHealth.currentHP += 50;
-                    playerHealth.regenAmount += 2;
-                    break;
-                }
+           
+                  
         }
 
 
@@ -221,50 +195,32 @@ public class PlayerWeapons : MonoBehaviour
         {
             case 1:
                 {
-                    playerMovement.moveSpeed += 0.3f;
+                    playerMovement.moveSpeed += 0.5f;
+                    playerHealth.iFrameMax += 2.5f;
                     break;
                 }
 
 
             case 2:
                 {
-                    playerMovement.moveSpeed += 0.3f;
-                    playerHealth.iFrameMax += 2;
+                    playerMovement.moveSpeed += 0.5f;
+                    playerHealth.iFrameMax += 2.5f;
                     break;
                 }
             case 3:
                 {
-                    playerMovement.moveSpeed += 0.3f;
+                    playerMovement.moveSpeed += 0.5f;
+                    playerHealth.iFrameMax += 2.5f;
                     break;
                 }
             case 4:
                 {
-                    playerMovement.moveSpeed += 0.3f;
-                    playerHealth.iFrameMax += 2;
+                    playerMovement.moveSpeed += 0.5f;
+                    playerHealth.iFrameMax += 2.5f;
                     break;
                 }
-            case 5:
-                {
-                    playerMovement.moveSpeed += 0.3f;
-                    break;
-                }
-            case 6:
-                {
-                    playerMovement.moveSpeed += 0.3f;
-                    playerHealth.iFrameMax += 2;
-                    break;
-                }
-            case 7:
-                {
-                    playerMovement.moveSpeed += 0.3f;
-                    break;
-                }
-            case 8:
-                {
-                    playerMovement.moveSpeed += 0.3f;
-                    playerHealth.iFrameMax += 2;
-                    break;
-                }
+            
+                
         }
     }
 
@@ -274,46 +230,27 @@ public class PlayerWeapons : MonoBehaviour
         {
             case 1:
                 {
-                    playerHealth.defense += 0.1f;
+                    playerHealth.defense += 0.15f;
                     break;
                 }
 
 
             case 2:
                 {
-                    playerHealth.defense += 0.05f;
+                    playerHealth.defense += 0.15f;
                     break;
                 }
             case 3:
                 {
-                    playerHealth.defense += 0.05f;
+                    playerHealth.defense += 0.15f;
                     break;
                 }
             case 4:
                 {
-                    playerHealth.defense += 0.05f;
-                    break;
-                }
-            case 5:
-                {
-                    playerHealth.defense += 0.1f;
-                    break;
-                }
-            case 6:
-                {
-                    playerHealth.defense += 0.05f;
-                    break;
-                }
-            case 7:
-                {
-                    playerHealth.defense += 0.05f;
-                    break;
-                }
-            case 8:
-                {
                     playerHealth.defense += 0.15f;
                     break;
                 }
+            
         }
     }
 
@@ -323,46 +260,27 @@ public class PlayerWeapons : MonoBehaviour
         {
             case 1:
                 {
-                    globalCooldownMult += 0.1f;
+                    globalCooldownMult += 0.125f;
                     break;
                 }
 
 
             case 2:
                 {
-                    globalCooldownMult += 0.05f;
+                    globalCooldownMult += 0.125f;
                     break;
                 }
             case 3:
                 {
-                    globalCooldownMult += 0.05f;
+                    globalCooldownMult += 0.125f;
                     break;
                 }
             case 4:
                 {
-                    globalCooldownMult += 0.05f;
+                    globalCooldownMult += 0.125f;
                     break;
                 }
-            case 5:
-                {
-                    globalCooldownMult += 0.05f;
-                    break;
-                }
-            case 6:
-                {
-                    globalCooldownMult += 0.05f;
-                    break;
-                }
-            case 7:
-                {
-                    globalCooldownMult += 0.05f;
-                    break;
-                }
-            case 8:
-                {
-                    globalCooldownMult += 0.1f;
-                    break;
-                }
+            
         }
 
 
@@ -373,46 +291,27 @@ public class PlayerWeapons : MonoBehaviour
         {
             case 1:
                 {
-                    globalDamageMult += 0.1f;
+                    globalDamageMult += 0.15f;
                     break;
                 }
 
 
             case 2:
                 {
-                    globalDamageMult += 0.05f;
+                    globalDamageMult += 0.15f;
                     break;
                 }
             case 3:
                 {
-                    globalDamageMult += 0.05f;
+                    globalDamageMult += 0.15f;
                     break;
                 }
             case 4:
                 {
-                    globalDamageMult += 0.05f;
+                    globalDamageMult += 0.15f;
                     break;
                 }
-            case 5:
-                {
-                    globalDamageMult += 0.05f;
-                    break;
-                }
-            case 6:
-                {
-                    globalDamageMult += 0.05f;
-                    break;
-                }
-            case 7:
-                {
-                    globalDamageMult += 0.05f;
-                    break;
-                }
-            case 8:
-                {
-                    globalDamageMult += 0.1f;
-                    break;
-                }
+            
         }
 
 

@@ -114,15 +114,15 @@ public class LevelMenu : MonoBehaviour
             weapons.Add("Sacrifical Dagger");
         if (playerWeapons.axeWeaponLevel < 8)
             weapons.Add("Throwing Axe");
-        if (playerWeapons.negativeHeartLevel < 8)
+        if (playerWeapons.negativeHeartLevel < 4)
             weapons.Add("Negative Heart");
-        if (playerWeapons.falseMarrowLevel < 8)
+        if (playerWeapons.falseMarrowLevel < 4)
             weapons.Add("False Marrow");
-        if (playerWeapons.dragonsFeatherLevel < 8)
+        if (playerWeapons.dragonsFeatherLevel < 4)
             weapons.Add("Dragon's Feather");
-        if (playerWeapons.madnessLevel < 8)
+        if (playerWeapons.madnessLevel < 4)
             weapons.Add("Echoing Maddness");
-        if (playerWeapons.eyeOfYogLevel < 8)
+        if (playerWeapons.eyeOfYogLevel < 4)
             weapons.Add("Eye of Yog");
         Debug.Log(weapons.Count);
 
