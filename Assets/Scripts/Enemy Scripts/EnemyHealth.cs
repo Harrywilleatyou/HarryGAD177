@@ -24,11 +24,13 @@ public class EnemyHealth : MonoBehaviour
     public int moneyReward = 1;
     public int killReward = 1;
     public GameObject expPrefab;
+    public bool reaperEnemy = false;
 
     [Header("Reward References")]
     public PlayerExperience playerExperience;
     public PlayerMoney playerMoney;
     public PlayerKills playerKills;
+    public PlayerMovement playerMovement;
 
     [Header("Coin Drops")]
     public GameObject coinPrefab;
@@ -100,6 +102,11 @@ public class EnemyHealth : MonoBehaviour
             playerExperience = gameObject.GetComponent<PlayerExperience>();
         }
 
+        if (playerMovement == null)
+        {
+            playerMovement = GameObject.FindAnyObjectByType<PlayerMovement>();
+        }
+
         // TODO: Check if playerMoney is null.
         // If it is, find the PlayerMoney component in the scene.
 
@@ -143,7 +150,8 @@ public class EnemyHealth : MonoBehaviour
     private void Update()
     {
         HandleDebugInput();
-        
+        if (playerMovement.reaperActive == true && reaperEnemy == false)
+            Die();
     }
 
     private void HandleDebugInput()
@@ -175,37 +183,38 @@ public class EnemyHealth : MonoBehaviour
         }
 
         // TODO: Subtract amount from the enemy's current health.
-
-        currentHP -= amount;
-
-        // TODO: Check whether currentHP is below 0.
-        // If it is, set currentHP to 0.
-        if (currentHP <= 0)
+        if (reaperEnemy == false)
         {
-            currentHP = 0;
+            currentHP -= amount;
+
+            // TODO: Check whether currentHP is below 0.
+            // If it is, set currentHP to 0.
+            if (currentHP <= 0)
+            {
+                currentHP = 0;
+            }
+
+
+            // TODO: If debug logs are enabled,
+            // print the damage taken and current health.
+
+            if (showDebugLogs == true)
+            {
+                Debug.Log("Damage taken: " + amount);
+                Debug.Log("Remaining health: " + currentHP);
+            }
+
+            // TODO: Call the function that plays the enemy's hit feedback.
+
+            PlayHitFeedback();
+
+            // TODO: Check whether the enemy's current health is 0 or less.
+            // If it is, call the Die function.
+            if (currentHP <= 0)
+            {
+                Die();
+            }
         }
-
-
-        // TODO: If debug logs are enabled,
-        // print the damage taken and current health.
-
-        if (showDebugLogs == true)
-        {
-            Debug.Log("Damage taken: " + amount);
-            Debug.Log("Remaining health: " + currentHP);
-        }
-
-        // TODO: Call the function that plays the enemy's hit feedback.
-
-        PlayHitFeedback();
-
-        // TODO: Check whether the enemy's current health is 0 or less.
-        // If it is, call the Die function.
-        if (currentHP <= 0)
-        {
-            Die();
-        }
-
     }
 
     private void PlayHitFeedback()

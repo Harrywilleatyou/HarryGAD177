@@ -64,6 +64,13 @@ public class PlayerWeapons : MonoBehaviour
         Debug.Log("samta");
     }
 
+    public void DisableWeapons()
+    {
+        fistWeapon.attacksEnabled = false;
+        bowWeapon.attacksEnabled = false;
+        axeWeapon.attacksEnabled = false;
+        daggerWeapon.attacksEnabled = false;
+    }
     
     public void ItemLevelUp(string option)
     {

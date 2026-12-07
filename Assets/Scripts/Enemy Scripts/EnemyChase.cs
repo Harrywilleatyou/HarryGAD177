@@ -17,6 +17,7 @@ public class EnemyChase : MonoBehaviour
     public float despawnRange = 10f;
     public float despawnTimer = 5f;
     private float sqrDespawnRange;
+    public bool reaperEnemy = false;
 
     public EnemySpawner spawner;
 
@@ -125,18 +126,7 @@ public class EnemyChase : MonoBehaviour
 
     private void UpdateAnimation()
     {
-        if (animator == null)
-            return;
-
-        if (rb.linearVelocity.x !=0 || rb.linearVelocity.y !=0)
-        {
-            animator.SetBool("isMoving", true);
-
-        }
-        else
-        {
-            animator.SetBool("isMoving", false);
-        }
+        return;
     }
 
     private void UpdateSpriteFlip()

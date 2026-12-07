@@ -125,9 +125,16 @@ public class LevelMenu : MonoBehaviour
         if (playerWeapons.eyeOfYogLevel < 4)
             weapons.Add("Eye of Yog");
         Debug.Log(weapons.Count);
+        if (weapons.Count < 3)
+            weapons.Add(null);
+
 
         buttonText1 = GetObtainedItems();
+        if (weapons.Count < 3)
+            weapons.Add(null);
         buttonText2 = GetObtainedItems();
+        if (weapons.Count < 3)
+            weapons.Add(null);
         buttonText3 = GetObtainedItems();
 
         DisplayWeapon(buttonText1, button1);
@@ -226,6 +233,7 @@ public class LevelMenu : MonoBehaviour
         Debug.Log(tempRandom);
         string result = weapons[tempRandom];
         weapons.Remove(weapons[tempRandom]);
+
         return result;
     }
   

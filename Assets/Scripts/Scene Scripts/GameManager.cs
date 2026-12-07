@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
     [Header("Screens")]
     public GameObject inGameScreen;
     public GameObject gameOverScreen;
+    public GameObject gameOver1Screen;
+    public GameObject gameWinScreen;
 
     [Header("Game Over Text")]
     public TextMeshProUGUI killText;
@@ -130,6 +132,80 @@ public class GameManager : MonoBehaviour
         }
 
     }
+    public void GameOver1()
+    {
+        // TODO: Check whether the game is already over.
+        // If it is, stop this function.
+
+        if (gameIsOver)
+        {
+            return;
+        }
+
+        // TODO: Set gameIsOver to true.
+        gameIsOver = true;
+
+        StopMusic();
+        // TODO: Hide the In Game screen.
+
+        ShowInGameScreen(false);
+
+        // TODO: Show the Game Over screen.
+
+        ShowGameOver1Screen(true);
+
+        // TODO: Check whether pauseOnDeath is true.
+        // If it is, pause the game by setting Time.timeScale to 0.
+        if (pauseOnDeath == true)
+        {
+            Time.timeScale = 0;
+        }
+
+
+        // TODO: If debug logs are enabled, print "GameManager: Game Over.".
+        if (showDebugLogs == true)
+        {
+            Debug.Log("Gamemanager: Game over you suck");
+        }
+
+    }
+    public void Victory()
+    {
+        // TODO: Check whether the game is already over.
+        // If it is, stop this function.
+
+        if (gameIsOver)
+        {
+            return;
+        }
+
+        // TODO: Set gameIsOver to true.
+        gameIsOver = true;
+
+        StopMusic();
+        // TODO: Hide the In Game screen.
+
+        ShowInGameScreen(false);
+
+        // TODO: Show the Game Over screen.
+
+        ShowGameWinScreen(true);
+
+        // TODO: Check whether pauseOnDeath is true.
+        // If it is, pause the game by setting Time.timeScale to 0.
+        if (pauseOnDeath == true)
+        {
+            Time.timeScale = 0;
+        }
+
+
+        // TODO: If debug logs are enabled, print "GameManager: Game Over.".
+        if (showDebugLogs == true)
+        {
+            Debug.Log("Gamemanager: Game over you suck");
+        }
+
+    }
 
     public void ShowGameOverScreen(bool enabled)
     {
@@ -138,6 +214,26 @@ public class GameManager : MonoBehaviour
         if (gameOverScreen != null)
         {
             gameOverScreen.SetActive(enabled);
+        }
+
+    }
+    public void ShowGameOver1Screen(bool enabled)
+    {
+        // TODO: Check that gameOverScreen is not null.
+        // If it exists, use SetActive and pass in enabled.
+        if (gameOver1Screen != null)
+        {
+            gameOver1Screen.SetActive(enabled);
+        }
+
+    }
+    public void ShowGameWinScreen(bool enabled)
+    {
+        // TODO: Check that gameOverScreen is not null.
+        // If it exists, use SetActive and pass in enabled.
+        if (gameWinScreen != null)
+        {
+            gameWinScreen.SetActive(enabled);
         }
 
     }

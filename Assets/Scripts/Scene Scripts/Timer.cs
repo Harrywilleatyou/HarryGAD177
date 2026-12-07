@@ -6,7 +6,7 @@ using TMPro;
 public class Timer : MonoBehaviour
 {
     public TextMeshProUGUI timeText;
-    private float timePassed = 0f;
+    public float timePassed = 0f;
     private float difficultyCooldown = 60f;
     private float cooldownTimer = 0f;
     private float eliteTimer = 0f;
@@ -68,12 +68,14 @@ public class Timer : MonoBehaviour
             enemySpawner.spawnAmount = 5;
             enemySpawner.spawnRateMult = 2.5f;
         }
-        else if (timePassed > 600)
+        else if (timePassed > 600 && timePassed < 660)
         {
-            SpawnWave3();
-            enemySpawner.spawnAmount = 1;
-            enemySpawner.spawnRateMult = 5f;
+            SpawnWave4();
+            enemySpawner.spawnAmount = 5;
+            enemySpawner.spawnRateMult = 3.5f;
         }
+        else if (timePassed >= 660)
+            enemySpawner.spawningEnabled = false;
 
     }
 
@@ -160,9 +162,9 @@ public class Timer : MonoBehaviour
     }
     private void SpawnWave4()
     {
-        enemySpawner.enemy0Chance = 0;
-        enemySpawner.enemy1Chance = 35;
-        enemySpawner.enemy2Chance = 60;
+        enemySpawner.enemy0Chance = 40;
+        enemySpawner.enemy1Chance = 25;
+        enemySpawner.enemy2Chance = 40;
         enemySpawner.enemy3Chance = 5;
     }
 }

@@ -18,6 +18,10 @@ public class PlayerMovement : MonoBehaviour
     public SpriteRenderer spriteRenderer;
     public bool faceRightByDefault = true;
 
+    public GameObject reaperPrefab;
+    public bool isCheesed = false;
+    public bool reaperActive = false;
+
     private Rigidbody2D rb;
     private Vector2 moveInput;
 
@@ -25,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
     public AudioClip walkSound;
     public bool showDebugWalkLogs = false;
     public bool playWalkSound = false;
+    public Timer timer;
 
     private void Awake()
     {
@@ -38,7 +43,10 @@ public class PlayerMovement : MonoBehaviour
         if (spriteRenderer == null)
         {
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
         }
+        if (timer == null)
+            timer = GameObject.FindAnyObjectByType<Timer>();
     }
 
     private void Update()
@@ -46,6 +54,17 @@ public class PlayerMovement : MonoBehaviour
         ReadMovementInput();
         UpdateAnimation();
         UpdateSpriteFlip();
+        if (timer.timePassed >= 660 && reaperActive == false)
+            SpawnDave();
+    }
+
+    public void SpawnDave()
+    {
+        Vector3 spawnPosition = new Vector3(this.transform.position.x - 14, this.transform.position.y, this.transform.position.z);
+        GameObject reaperObject = Instantiate(reaperPrefab, spawnPosition, Quaternion.identity);
+        ReaperScript reaperScript = reaperObject.GetComponent<ReaperScript>();
+        reaperScript.isCheesed = isCheesed;
+        reaperActive = true;
     }
 
     private void ReadMovementInput()
