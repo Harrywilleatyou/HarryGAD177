@@ -323,6 +323,71 @@ public class PlayerWeapons : MonoBehaviour
 
 
     }
+
+    public void Sacrifice(string wep)
+    {
+        Debug.Log(wep);
+
+        switch (wep)
+        {
+            case "Sacrifice your Fists to the dark ones?":
+                {
+                    fistWeaponLevel = 1;
+                    fistWeapon.baseDamage = 7;
+                    fistWeapon.baseCooldown = 0.6f;
+                    fistWeapon.fistScale = 1;
+                    fistLevelText.text = (fistWeaponLevel + "/8");
+                    break;
+                }
+            case "Sacrifice your Bow to the dark ones?":
+                {
+                    bowWeaponLevel = 1;
+                    bowWeapon.baseDamage = 7;
+                    bowWeapon.pierce = 1;
+                    bowWeapon.baseCooldown = 2.5f;
+                    bowWeapon.velocity = 14;
+                    bowLevelText.text = (bowWeaponLevel + "/8");
+                    break;
+                }
+            case "Sacrifice your Tome to the dark ones?":
+                {
+                    tomeWeaponLevel = 1;
+                    tomeWeapon.damage = 4;
+                    tomeWeapon.cooldown = 1.5f;
+                    tomeWeapon.auraScale = 1;
+                    tomeLevelText.text = (tomeWeaponLevel + "/8");
+                    break;
+                }
+            case "Sacrifice your Throwing Axe to the dark ones?":
+                {
+                    axeWeaponLevel = 1;
+                    axeWeapon.baseDamage = 7;
+                    axeWeapon.pierce = 1;
+                    axeWeapon.baseCooldown = 2.3f;
+                    axeWeapon.multishot = 1;
+                    axeLevelText.text = (axeWeaponLevel + "/8");
+                    break;
+                }
+            case "Sacrifice your Sacrificial Dagger to the dark ones?":
+                {
+                    daggerWeaponLevel = 1;
+                    daggerWeapon.damageGrowth = 1;
+                    daggerWeapon.killGoal = 1;
+                    daggerWeapon.multishot = 1;
+                    daggerWeapon.killCount = 1;
+                    daggerWeapon.sacrificePenalty = 10;
+                    daggerWeapon.baseCooldown = 1.5f;
+                    daggerWeapon.baseDamage = 5;
+                    daggerWeapon.pierce = 0;
+                    daggerWeapon.velocity = 20;
+                    daggerWeapon.killGoalScale = true;
+                    daggerLevelText.text = (daggerWeaponLevel + "/8");
+                    break;
+                }
+        }
+
+
+    }
 }
 
     
