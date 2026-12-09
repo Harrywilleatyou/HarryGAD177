@@ -80,8 +80,8 @@ public class LevelMenu : MonoBehaviour
 
     private void OnEnable()
     {
+        playerWeapons = FindAnyObjectByType<PlayerWeapons>();
 
-        
     }
 
     public void RerollText()

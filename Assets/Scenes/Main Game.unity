@@ -8858,7 +8858,7 @@ MonoBehaviour:
   brainSprite: {fileID: 2357163289776977125, guid: 9cf4ab9825ae76e4c93a67a32d4d62d5, type: 3}
   eyeSprite: {fileID: -112968808170193824, guid: c1fcd68e1dde6ce46870545800c7a48c, type: 3}
   rerollAmountTMP: {fileID: 555508399}
-  ui: {fileID: 0}
+  ui: {fileID: 1428385756}
   uiAudio: {fileID: 0}
   buttonSound: {fileID: 8300000, guid: a43b5300578d4cf48b864e17c21106ed, type: 3}
   weapons: []
