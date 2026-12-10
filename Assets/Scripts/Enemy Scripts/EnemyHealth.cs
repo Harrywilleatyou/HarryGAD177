@@ -20,7 +20,7 @@ public class EnemyHealth : MonoBehaviour
     [Header("Rewards")]
     public int xpReward = 5;
     public float xpScale = 1f;
-    public float xpDropRate = 0.2f;
+    public float xpDropRate = 0.5f;
     public int moneyReward = 1;
     public int killReward = 1;
     public GameObject expPrefab;
@@ -328,13 +328,16 @@ public class EnemyHealth : MonoBehaviour
     {
         // Example: Check that the PlayerExperience reference exists
         // before calling one of its functions.
-        
-        
-            
-            
-        Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z);
-        GameObject expObject = Instantiate(expPrefab, spawnPosition, Quaternion.identity);
-        expObject.GetComponent<ExperienceDrop>().expValue = xpReward;
+
+
+
+        float drop = Random.Range(0f, 1f);
+        if (drop >= xpDropRate)
+        {
+            Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z);
+            GameObject expObject = Instantiate(expPrefab, spawnPosition, Quaternion.identity);
+            expObject.GetComponent<ExperienceDrop>().expValue = xpReward;
+        }
             
         
 
