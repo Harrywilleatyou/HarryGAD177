@@ -332,7 +332,7 @@ public class EnemyHealth : MonoBehaviour
 
 
         float drop = Random.Range(0f, 1f);
-        if (drop >= xpDropRate)
+        if (drop <= xpDropRate)
         {
             Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z);
             GameObject expObject = Instantiate(expPrefab, spawnPosition, Quaternion.identity);

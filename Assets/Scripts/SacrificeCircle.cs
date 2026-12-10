@@ -139,6 +139,8 @@ public class SacrificeCircle : MonoBehaviour
 
     public void DetailMessage()
     {
+        SacrificeItem();
+        Time.timeScale = 0;
         sacrificeScreen.SetActive(false);
         OpenFailMessage("The Gods are pleased with your offering, they have released the seal to the east");
         

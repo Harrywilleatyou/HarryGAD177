@@ -142,12 +142,14 @@ public class BowWeapon : MonoBehaviour
     private void Attack()
     {
         // Call the function that performs the melee slash.
-
-        PerformSlash();
+        if (Time.deltaTime > 0)
+        { 
+            PerformSlash();
 
         // Call the function that plays the attack animation.
 
-        PlayAttackAnimation();
+            PlayAttackAnimation();
+        }
     }
 
     private void PlayAttackAnimation()
@@ -201,6 +203,11 @@ public class BowWeapon : MonoBehaviour
 
         if (bestTarget == null)
             bestTarget = GetClosestEnemy();
+
+        if (bestTarget || playerweapons.bowWeaponLevel == 0)
+        {
+            return;
+        }
 
         Vector2 point = bestTarget.transform.position - transform.position;
         float angle = Mathf.Atan2(point.y, point.x) * Mathf.Rad2Deg;

@@ -48,27 +48,28 @@ public class Timer : MonoBehaviour
         if (timePassed > 60 && timePassed < 240)
         {
             SpawnWave1();
+            enemySpawner.spawnAmount = 4;
             enemySpawner.spawnRateMult = 2f;
         }
-        else if (timePassed > 240 && timePassed < 360)
+        else if (timePassed > 240 && timePassed < 300)
         {
             enemySpawner.spawnAmount = 5;
             enemySpawner.spawnRateMult = 1.5f;
             SpawnWave2();
         }
-        else if (timePassed > 360 && timePassed < 480)
+        else if (timePassed > 300 && timePassed < 420)
         {
             SpawnWave0();
             enemySpawner.spawnAmount = 7;
             enemySpawner.spawnRateMult = 2f;
         }
-        else if (timePassed > 480 && timePassed < 600)
+        else if (timePassed > 420 && timePassed < 540)
         {
             SpawnWave3();
             enemySpawner.spawnAmount = 5;
             enemySpawner.spawnRateMult = 2.5f;
         }
-        else if (timePassed > 600 && timePassed < 660)
+        else if (timePassed > 540 && timePassed < 660)
         {
             SpawnWave4();
             enemySpawner.spawnAmount = 5;
@@ -149,8 +150,8 @@ public class Timer : MonoBehaviour
     private void SpawnWave2()
     {
         enemySpawner.enemy0Chance = 0;
-        enemySpawner.enemy1Chance = 0;
-        enemySpawner.enemy2Chance = 100;
+        enemySpawner.enemy1Chance = 50;
+        enemySpawner.enemy2Chance = 50;
         enemySpawner.enemy3Chance = 0;
     }
     private void SpawnWave3()
