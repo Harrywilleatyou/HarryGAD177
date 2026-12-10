@@ -26,7 +26,7 @@ public class SacrificeCircle : MonoBehaviour
     {
         playerWeapons = FindAnyObjectByType<PlayerWeapons>();
         sprite = GetComponent<SpriteRenderer>();
-        cheeseSpawnPos = new Vector3(871, 0, 0f);
+        cheeseSpawnPos = new Vector3(785, 0, 0f);
         collider = GetComponent<Collider2D>();
     }
 

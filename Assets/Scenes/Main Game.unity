@@ -6515,9 +6515,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 100689644}
     - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
+      propertyPath: showDebugLogs
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
       propertyPath: gameOverScreen
       value: 
       objectReference: {fileID: 896476624}
+    - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
+      propertyPath: enableDebugKeys
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
       propertyPath: gameOver1Screen
       value: 
@@ -10241,7 +10249,7 @@ MonoBehaviour:
   spawnedEnemy: 1
   scaleMult: 1
   xpMult: 1
-  enableDebugKeys: 1
+  enableDebugKeys: 0
   showDebugLogs: 0
   debugTimeForwardKey: 1
   debugSeconds: 60
