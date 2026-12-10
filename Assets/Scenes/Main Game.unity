@@ -1414,6 +1414,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 896476626}
     - target: {fileID: 3829824428525352384, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
+      propertyPath: showDebugLogs
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3829824428525352384, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
+      propertyPath: enableDebugKeys
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3829824428525352384, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
       propertyPath: gameOverMoneyText
       value: 
       objectReference: {fileID: 1453775657}
@@ -1437,6 +1445,18 @@ PrefabInstance:
       propertyPath: killsText
       value: 
       objectReference: {fileID: 896476625}
+    - target: {fileID: 8494038984796728227, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
+      propertyPath: useKillsText
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494038984796728227, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
+      propertyPath: showDebugLogs
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494038984796728227, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
+      propertyPath: enableDebugKeys
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8494038984796728227, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
       propertyPath: gameOverKillsText
       value: 
@@ -6450,6 +6470,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
+      propertyPath: timer
+      value: 
+      objectReference: {fileID: 1417866984}
+    - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
       propertyPath: killText
       value: 
       objectReference: {fileID: 386612962}
@@ -6458,9 +6482,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1453775657}
     - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
+      propertyPath: kill1Text
+      value: 
+      objectReference: {fileID: 1276419649}
+    - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
+      propertyPath: kill2Text
+      value: 
+      objectReference: {fileID: 1521202376}
+    - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
+      propertyPath: coins1Text
+      value: 
+      objectReference: {fileID: 1106654034}
+    - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
+      propertyPath: coins2Text
+      value: 
+      objectReference: {fileID: 1967536331}
+    - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
       propertyPath: musicPlayer
       value: 
       objectReference: {fileID: 188904651}
+    - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
+      propertyPath: playerMoney
+      value: 
+      objectReference: {fileID: 1389536115}
     - target: {fileID: 732181523225025607, guid: 3f50ffbc2ae69934e8de93e3f4d63b4c, type: 3}
       propertyPath: inGameScreen
       value: 
@@ -6971,6 +7015,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 22099363520409190, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 174037512819115302, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -7087,6 +7135,22 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 6858318743813926824, guid: 4f56f60f8eea84f4ab7b680cbf012c67, type: 3}
+    - target: {fileID: 1331422347130918332, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -213714680, guid: 1ee1605fbbf07ab419a6f24df111b69b, type: 3}
+    - target: {fileID: 1331422347130918332, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1331422347130918332, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1331422347130918332, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1366268719582747187, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -7171,6 +7235,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 6858318743813926824, guid: 4f56f60f8eea84f4ab7b680cbf012c67, type: 3}
+    - target: {fileID: 2739250118135584945, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -26
+      objectReference: {fileID: 0}
+    - target: {fileID: 2739250118135584945, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 2781258338639093883, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -7351,6 +7423,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5813517705645005240, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 5813517705645005240, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 80
+      objectReference: {fileID: 0}
     - target: {fileID: 6011194583507819316, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -7475,6 +7555,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 5753490412148289445, guid: 6f48fe71f8c830c49b11e23e81cd1ebc, type: 3}
+    - target: {fileID: 8786190931725427477, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9104055110594238528, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -8335,7 +8419,7 @@ GameObject:
   - component: {fileID: 1106654035}
   - component: {fileID: 1106654034}
   m_Layer: 5
-  m_Name: Coins Collected
+  m_Name: Coins Collected1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9368,7 +9452,7 @@ GameObject:
   - component: {fileID: 1276419650}
   - component: {fileID: 1276419649}
   m_Layer: 5
-  m_Name: Enemies Killed
+  m_Name: Enemies Killed1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9832,6 +9916,17 @@ MonoBehaviour:
   flipSlashWhenFacingRight: 1
   showDebugLogs: 0
   attackTimer: 0
+--- !u!114 &1389536115 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3829824428525352384, guid: 5321946108876674e969b3bfb89c0b53, type: 3}
+  m_PrefabInstance: {fileID: 340654398}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575174479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eec32c281976d8a4690c525a00b3ecdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMoney
 --- !u!224 &1395126678 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3063233634584438486, guid: 05f6b443330f3e142bbfdcbf82a7381a, type: 3}
@@ -722195,7 +722290,7 @@ GameObject:
   - component: {fileID: 1521202377}
   - component: {fileID: 1521202376}
   m_Layer: 5
-  m_Name: Enemies Killed
+  m_Name: Enemies Killed2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -726338,7 +726433,7 @@ GameObject:
   - component: {fileID: 1967536332}
   - component: {fileID: 1967536331}
   m_Layer: 5
-  m_Name: Coins Collected
+  m_Name: Coins Collected2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

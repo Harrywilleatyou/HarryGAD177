@@ -155,7 +155,7 @@ public class PlayerMoney : MonoBehaviour
         {
             // TODO: Display the player's current money
             // on the Game Over screen.
-            gameOverMoneyText.text = moneyPrefix + currentMoney;
+            gameOverMoneyText.text = "Kills: " + currentMoney;
         }
     }
 }

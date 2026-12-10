@@ -13,9 +13,16 @@ public class GameManager : MonoBehaviour
     public GameObject gameOver1Screen;
     public GameObject gameWinScreen;
 
+    public Timer timer;
+    public PlayerMoney playerMoney;
+
     [Header("Game Over Text")]
     public TextMeshProUGUI killText;
     public TextMeshProUGUI coinsText;
+    public TextMeshProUGUI kill1Text;
+    public TextMeshProUGUI coins1Text;
+    public TextMeshProUGUI kill2Text;
+    public TextMeshProUGUI coins2Text;
 
     [Header("Settings")]
     public bool pauseOnDeath = true;
@@ -116,7 +123,7 @@ public class GameManager : MonoBehaviour
         // TODO: Show the Game Over screen.
 
         ShowGameOverScreen(true);
-
+        
         // TODO: Check whether pauseOnDeath is true.
         // If it is, pause the game by setting Time.timeScale to 0.
         if (pauseOnDeath == true)
@@ -214,6 +221,27 @@ public class GameManager : MonoBehaviour
         if (gameOverScreen != null)
         {
             gameOverScreen.SetActive(enabled);
+            if (timer.timePassed >= 60)
+            {
+                int minutes = Mathf.FloorToInt(timer.timePassed / 60);
+                int seconds = Mathf.FloorToInt(timer.timePassed % 60);
+                if (seconds > 10)
+                {
+                    string time = minutes + ":" + seconds;
+                    killText.text = string.Format("Time Survived: " + time + " minutes");
+                }
+                else
+                {
+                    string time = minutes + ":0" + seconds;
+                    killText.text = string.Format("Time Survived: " + time + " minutes");
+                }
+
+                
+            }
+            else
+                killText.text = string.Format("Time Survived: " + Mathf.FloorToInt(timer.timePassed) + " seconds");
+            coinsText.text = "Kills: " + playerMoney.currentMoney;
+
         }
 
     }
@@ -224,7 +252,28 @@ public class GameManager : MonoBehaviour
         if (gameOver1Screen != null)
         {
             gameOver1Screen.SetActive(enabled);
+            if (timer.timePassed >= 60)
+            {
+                int minutes = Mathf.FloorToInt(timer.timePassed / 60);
+                int seconds = Mathf.FloorToInt(timer.timePassed % 60);
+                if (seconds > 10)
+                {
+                    string time = minutes + ":" + seconds;
+                    kill1Text.text = string.Format("Time Survived: " + time + " minutes");
+                }
+                else
+                {
+                    string time = minutes + ":0" + seconds;
+                    kill1Text.text = string.Format("Time Survived: " + time + " minutes");
+                }
+
+
+            }
+            else
+                kill1Text.text = string.Format("Time Survived: " + Mathf.FloorToInt(timer.timePassed) + " seconds");
+            coins1Text.text = "Kills: " + playerMoney.currentMoney;
         }
+
 
     }
     public void ShowGameWinScreen(bool enabled)
@@ -234,6 +283,26 @@ public class GameManager : MonoBehaviour
         if (gameWinScreen != null)
         {
             gameWinScreen.SetActive(enabled);
+            if (timer.timePassed >= 60)
+            {
+                int minutes = Mathf.FloorToInt(timer.timePassed / 60);
+                int seconds = Mathf.FloorToInt(timer.timePassed % 60);
+                if (seconds > 10)
+                {
+                    string time = minutes + ":" + seconds;
+                    kill2Text.text = string.Format("Time Survived: " + time + " minutes");
+                }
+                else
+                {
+                    string time = minutes + ":0" + seconds;
+                    kill2Text.text = string.Format("Time Survived: " + time + " minutes");
+                }
+
+
+            }
+            else
+                kill2Text.text = string.Format("Time Survived: " + Mathf.FloorToInt(timer.timePassed) + " seconds");
+            coins2Text.text = "Kills: " + playerMoney.currentMoney;
         }
 
     }

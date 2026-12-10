@@ -27,7 +27,7 @@ public class PlayerKills : MonoBehaviour
     private void Start()
     {
         // TODO: Call the function that updates the kills UI.
-
+        if (useKillsText == true)
         UpdateKillsUI();
 
         if (showDebugLogs == true)
@@ -133,7 +133,7 @@ public class PlayerKills : MonoBehaviour
         {
             // TODO: Display the player's total kills
             // on the Game Over screen.
-            gameOverKillsText.text = killsPrefix + currentKills;
+            gameOverKillsText.text = "Kills: " + currentKills;
 
 
         }

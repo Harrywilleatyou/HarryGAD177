@@ -112,7 +112,7 @@ public class EnemyHealth : MonoBehaviour
 
         if (playerMoney == null)
         {
-            playerMoney = gameObject.GetComponent<PlayerMoney>();
+            playerMoney = GameObject.FindAnyObjectByType<PlayerMoney>();
         }
 
         // TODO: Check if playerKills is null.
