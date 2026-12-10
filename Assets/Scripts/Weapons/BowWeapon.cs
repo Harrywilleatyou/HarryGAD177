@@ -204,7 +204,7 @@ public class BowWeapon : MonoBehaviour
         if (bestTarget == null)
             bestTarget = GetClosestEnemy();
 
-        if (bestTarget || playerweapons.bowWeaponLevel == 0)
+        if (bestTarget == null || playerweapons.bowWeaponLevel == 0)
         {
             return;
         }
