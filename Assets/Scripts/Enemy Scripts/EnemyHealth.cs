@@ -328,15 +328,15 @@ public class EnemyHealth : MonoBehaviour
     {
         // Example: Check that the PlayerExperience reference exists
         // before calling one of its functions.
-        float xproll = Random.Range(0f, 1f);
-        {
-            if (xproll <= xpDropRate)
-            {
-                Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z);
-                GameObject expObject = Instantiate(expPrefab, spawnPosition, Quaternion.identity);
-                expObject.GetComponent<ExperienceDrop>().expValue = xpReward;
-            }
-        }
+        
+        
+            
+            
+        Vector3 spawnPosition = new Vector3(this.transform.position.x, this.transform.position.y, this.transform.position.z);
+        GameObject expObject = Instantiate(expPrefab, spawnPosition, Quaternion.identity);
+        expObject.GetComponent<ExperienceDrop>().expValue = xpReward;
+            
+        
 
 
 

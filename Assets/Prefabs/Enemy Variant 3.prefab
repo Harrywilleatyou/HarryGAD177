@@ -206,6 +206,7 @@ MonoBehaviour:
   target: {fileID: 0}
   despawnRange: 40
   despawnTimer: 15
+  reaperEnemy: 0
   spawner: {fileID: 0}
   animator: {fileID: 0}
   isMovingParameter: isMoving
@@ -230,15 +231,17 @@ MonoBehaviour:
   timer: {fileID: 0}
   enemyAudioPlayer: {fileID: 0}
   healthScale: 1
-  xpReward: 50
+  xpReward: 75
   xpScale: 1
   xpDropRate: 1
   moneyReward: 1
   killReward: 1
   expPrefab: {fileID: 1333049728427612191, guid: 87ae6caf24d6989448d2900d920c7a95, type: 3}
+  reaperEnemy: 0
   playerExperience: {fileID: 0}
   playerMoney: {fileID: 0}
   playerKills: {fileID: 0}
+  playerMovement: {fileID: 0}
   coinPrefab: {fileID: 5612716690806517058, guid: b4a1302468ac2b240b964808c28c07ee, type: 3}
   coinsToDrop: 1
   coinDropChance: 0.05
