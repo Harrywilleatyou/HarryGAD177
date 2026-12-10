@@ -144,7 +144,7 @@ public class PlayerExperience : MonoBehaviour
         
 
         // TODO: Increase the XP required for the next level by 25.
-        xpToNextLevel += 20;
+        xpToNextLevel += 17;
 
         levelScreen.SetActive(true);
         levelMenu = levelScreen.GetComponent<LevelMenu>();
